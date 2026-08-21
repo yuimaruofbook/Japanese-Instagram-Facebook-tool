@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Command Center - Instagram × Facebook 最高効率攻略ツール【初心者対応】</title>
+<style>
+:root{
+  --bg:#0a0a0f; --card:#14141f; --card2:#1c1c2e; --line:#2a2a40;
+  --text:#f0f0f5; --muted:#9a9ab5; --accent:#e1306c; --accent2:#833AB4;
+  --fb:#0866ff; --ig1:#feda75; --ig2:#fa7e1e; --ig3:#d62976; --ig4:#962fbf; --ig5:#4f5bd5;
+  --ok:#00d084; --warn:#ffae00; --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter','Noto Sans JP',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:#8ab4ff}
+.wrap{max-width:1280px;margin:0 auto;padding:20px}
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,15,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1280px;margin:0 auto;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:17px}
+.logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--ig1),var(--ig3),var(--ig5));display:grid;place-items:center;font-size:20px}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav button{padding:8px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-weight:700;font-size:12.5px;transition:.2s}
+.nav button.active{background:var(--text);color:#0a0a0f;border-color:var(--text)}
+.badge{font-size:11px;padding:4px 8px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+@media(max-width:980px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.card-h{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card-h h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.card-b{padding:18px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:760px){.kpi{grid-template-columns:repeat(2,1fr)}}
+.kpi .card-b{padding:14px}
+.kpi strong{font-size:22px}
+.kpi span{font-size:12px;color:var(--muted)}
+label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
+input,select,textarea{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 12px;font-size:14px;outline:none;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:#6b6bff;box-shadow:0 0 0 3px rgba(107,107,255,.2)}
+textarea{resize:vertical;min-height:120px}
+.btn{appearance:none;border:0;border-radius:12px;padding:11px 14px;font-weight:800;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{background:linear-gradient(135deg,var(--accent2),var(--accent),var(--ig2));color:white}
+.btn-dark{background:var(--text);color:#0a0a0f}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn-fb{background:var(--fb);color:white}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{padding:6px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:12px;cursor:pointer}
+.pill.active{background:var(--text);color:#0a0a0f;border-color:var(--text)}
+.tab{display:none}.tab.active{display:block}
+.preview{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000}
+.preview-head{padding:10px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #222}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#777,#444)}
+.preview-img{aspect-ratio:1/1;background:linear-gradient(135deg,#1a1a2e,#2a0a2e);display:grid;place-items:center;color:#777;position:relative;overflow:hidden}
+.preview-img img{width:100%;height:100%;object-fit:cover}
+.preview-body{padding:12px;font-size:13px;white-space:pre-wrap;word-break:break-word}
+.hashtag{color:#4da3ff}
+.score{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.circle{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:conic-gradient(var(--ok) var(--p,0%),#2a2a40 0)}
+.circle span{background:var(--card);width:46px;height:46px;display:grid;place-items:center;border-radius:50%;font-size:13px}
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table th{color:var(--muted);text-align:left;font-size:11px;letter-spacing:.06em;padding:8px;border-bottom:1px solid var(--line)}
+.table td{padding:10px 8px;border-bottom:1px solid var(--line)}
+.heat{display:grid;grid-template-columns:60px repeat(7,1fr);gap:4px;font-size:11px}
+.heat div{padding:6px;border-radius:8px;text-align:center}
+.heat .h{background:var(--card2);border:1px solid var(--line)}
+.heat .c{background:#1a1a2e;border:1px solid transparent;cursor:pointer}
+.heat .c.lv1{background:rgba(225,48,108,.25)}
+.heat .c.lv2{background:rgba(225,48,108,.55)}
+.heat .c.lv3{background:rgba(225,48,108,.9);color:white;font-weight:800}
+.canvas-wrap{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px}
+ul.check{list-style:none;display:grid;gap:8px}
+ul.check li{padding:10px 12px;background:var(--card2);border:1px solid var(--line);border-radius:12px;display:flex;gap:10px;align-items:flex-start;font-size:13px}
+ul.check li input{width:auto;margin-top:3px}
+.toast{position:fixed;right:16px;bottom:16px;background:var(--text);color:#0a0a0f;padding:12px 14px;border-radius:12px;font-weight:800;transform:translateY(100px);opacity:0;transition:.3s;z-index:99}
+.toast.show{transform:translateY(0);opacity:1}
+.small{font-size:12px;color:var(--muted)}
+/* beginner extras */
+.toggle{position:relative;width:52px;height:30px;background:var(--card2);border:1px solid var(--line);border-radius:999px;cursor:pointer;transition:.2s}
+.toggle i{position:absolute;top:2px;left:2px;width:24px;height:24px;background:white;border-radius:50%;transition:.2s;display:grid;place-items:center;font-size:12px;color:#333}
+.toggle.on{background:linear-gradient(135deg,var(--accent2),var(--accent));border-color:transparent}
+.toggle.on i{transform:translateX(22px)}
+.help{width:18px;height:18px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:inline-grid;place-items:center;font-size:11px;font-weight:800;color:var(--muted);cursor:help;position:relative}
+.help:hover::after{content:attr(data-tip);position:absolute;left:50%;bottom:130%;transform:translateX(-50%);background:#1f1f2e;color:var(--text);border:1px solid var(--line);padding:8px 10px;border-radius:10px;font-size:12px;white-space:pre-wrap;width:260px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.callout{border:1px solid var(--line);background:linear-gradient(180deg,rgba(131,58,180,.12),transparent);border-radius:12px;padding:12px;display:flex;gap:10px}
+.callout.fb{background:linear-gradient(180deg,rgba(8,102,255,.12),transparent)}
+.stepper{display:flex;gap:8px;margin:10px 0}
+.stepper div{flex:1;height:6px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.stepper div.on{background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.accordion{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.accordion details{border-bottom:1px solid var(--line);background:var(--card2)}
+.accordion details:last-child{border-bottom:0}
+.accordion summary{padding:12px 14px;cursor:pointer;font-weight:800;font-size:13px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.accordion summary::after{content:'＋';color:var(--muted)}
+.accordion details[open] summary::after{content:'−'}
+.accordion .a-body{padding:0 14px 14px;color:var(--muted);font-size:13px;background:var(--card)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.gloss div{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:12px}
+.gloss strong{font-size:13px}
+.gloss p{font-size:12px;color:var(--muted);margin-top:4px}
+.novice-only{display:none}
+body.novice .novice-only{display:block}
+body.novice .novice-inline{display:flex !important}
+.novice-inline{display:none !important}
+.onboard{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;z-index:80;padding:20px}
+.onboard.show{display:grid}
+.onboard-card{max-width:640px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.progress{height:6px;background:var(--card2)}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:.3s}
+.timeline{display:grid;gap:12px;position:relative}
+.timeline::before{content:'';position:absolute;left:14px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl{position:relative;padding-left:38px}
+.tl b{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent2),var(--accent));color:white;font-size:14px;border:2px solid var(--bg)}
+.tl .small{margin-top:4px}
+.season-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.season-grid{grid-template-columns:repeat(2,1fr)}}
+.season{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:10px;text-align:center}
+.season strong{font-size:13px}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.case{grid-template-columns:1fr}}
+.kbd{font-family:monospace;background:var(--card2);border:1px solid var(--line);border-bottom-width:2px;padding:2px 6px;border-radius:6px;font-size:11px}
+.flow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;padding:12px;background:var(--card2);border:1px solid var(--line);border-radius:12px}
+.flow .f{padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:800;text-align:center}
+.flow .arr{color:var(--accent);font-weight:900}
+.manual-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.manual-nav button{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--muted);cursor:pointer;font-weight:700;font-size:12px}
+.manual-nav button.active{background:var(--text);color:#0a0a0f}
+.guide-toc{position:sticky;top:78px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:5}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr">
+    <div class="logo">
+      <div class="logo-mark">◎</div>
+      <div>
+        <div style="line-height:1">Social Command Center</div>
+        <div class="small">Instagram × Facebook 最高効率運用 <span style="color:var(--ok)">初心者対応</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <span class="small" style="display:flex;align-items:center;gap:8px">初心者モード <span class="help" data-tip="ONにすると、すべての項目に「これは何？」「なぜ必要？」の説明と、例文・ガイドが表示されます。&#10;OFFで上級者向けのシンプル表示に切り替わります。">?</span></span>
+      <div class="toggle on" id="modeToggle" onclick="toggleMode()"><i id="modeIcon">🌱</i></div>
+      <button class="btn btn-ghost" style="padding:8px 12px" onclick="openOnboard()">はじめてガイド</button>
+      <button class="btn btn-ghost" style="padding:8px 12px" onclick="exportData()">エクスポート</button>
+      <button class="btn btn-dark" style="padding:8px 12px" onclick="document.getElementById('importFile').click()">インポート</button>
+      <input id="importFile" type="file" accept=".json" hidden onchange="importData(event)">
+    </div>
+  </div>
+  <div style="max-width:1280px;margin:0 auto;padding:0 20px 12px">
+    <div class="nav" id="nav">
+      <button data-tab="guide" class="active">🌱 はじめてガイド</button>
+      <button data-tab="manual">📖 使い方マニュアル</button>
+      <button data-tab="composer">① 統合コンポーザー</button>
+      <button data-tab="hashtag">② ハッシュタグLAB</button>
+      <button data-tab="calendar">③ 最高効率カレンダー</button>
+      <button data-tab="analytics">④ 分析ダッシュボード</button>
+      <button data-tab="toolkit">⑤ 攻略ツールキット</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 初心者バナー -->
+  <div class="callout novice-only" id="noviceBanner" style="margin-bottom:16px">
+    <div style="font-size:20px">👋</div>
+    <div>
+      <div style="font-weight:800">ようこそ！初めてでも大丈夫。3分で全体像をつかもう</div>
+      <div class="small">「はじめてガイド」→「統合コンポーザー」→「カレンダー」の順で進むのが最短ルートです。下の <b>5ステップ</b> で最初の投稿まで一緒に作ります。わからない用語は <span class="help" data-tip="例：リーチ=投稿を見た人数、保存=後で見返したいと思った数">?</span> にカーソルを当ててみてね。</div>
+    </div>
+    <button class="btn btn-ghost" style="margin-left:auto;white-space:nowrap" onclick="this.parentElement.style.display='none'">閉じる</button>
+  </div>
+
+  <div class="kpi" style="margin-bottom:18px">
+    <div class="card"><div class="card-b"><span>今週の投稿</span><strong id="kpiPosts">0</strong><div class="small">目標 5件 <span class="help" data-tip="初心者は週3件からでOK。毎日投稿は不要です。">?</span></div></div></div>
+    <div class="card"><div class="card-b"><span>平均ER <span class="help" data-tip="ER=エンゲージメント率。見た人の何%が反応したか。5%以上で優秀！">?</span></span><strong id="kpiER">—</strong><div class="small">エンゲージ率</div></div></div>
+    <div class="card"><div class="card-b"><span>最適時間帯ヒット</span><strong id="kpiBest">0%</strong><div class="small">ゴールデンタイム率</div></div></div>
+    <div class="card"><div class="card-b"><span>運用効率スコア</span><strong id="kpiEff">—</strong><div class="small">コンポーザー評価</div></div></div>
+  </div>
+
+  <!-- はじめてガイド -->
+  <section id="tab-guide" class="tab active">
+    <div class="grid2">
+      <div style="display:grid;gap:18px">
+        <div class="card">
+          <div class="card-h"><h2>3分でわかる全体像 — InstagramとFacebookの違い</h2><span class="badge">初心者必読</span></div>
+          <div class="card-b" style="display:grid;gap:14px">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div class="callout" style="flex-direction:column">
+                <div style="font-weight:800">📸 Instagram <span class="badge">発見されるSNS</span></div>
+                <div class="small">写真・動画が主役。知らない人に「見つけてもらう」のが得意。ハッシュタグとリールで拡散。20-40代女性が主力。</div>
+                <ul class="small" style="margin-left:16px"><li>1投稿で30個まで # が使える</li><li>「保存」が一番重要</li><li>発見タブとリールでバズる</li></ul>
+              </div>
+              <div class="callout fb" style="flex-direction:column">
+                <div style="font-weight:800">📘 Facebook <span class="badge" style="background:var(--fb);color:white;border-color:var(--fb)">信頼されるSNS</span></div>
+                <div class="small">文章・リンクが強い。知っている人に「信頼してもらう」のが得意。シェアとコメントで拡散。30-60代が主力。</div>
+                <ul class="small" style="margin-left:16px"><li>#は3個まで。本文にキーワードを</li><li>「シェア・コメント」が重要</li><li>リンク投稿が伸びる</li></ul>
+              </div>
+            </div>
+            <div class="card" style="background:var(--card2)"><div class="card-b small">
+              <strong>最高効率の結論：</strong> 同じ内容を1回作って、<b>Instagram用（タグ多め・縦長画像）</b>と<b>Facebook用（タグ少なめ・短文＋リンク）</b>に自動変換して同時投稿。手間は1回、リーチは2倍。
+            </div></div>
+            <table class="table">
+              <thead><tr><th>項目</th><th>Instagram</th><th>Facebook</th></tr></thead>
+              <tbody>
+                <tr><td>得意</td><td>新規フォロワー獲得</td><td>問い合わせ・来店・購入</td></tr>
+                <tr><td>最適画像</td><td>1080×1350 縦長</td><td>1200×630 横長</td></tr>
+                <tr><td>文字数</td><td>120-180字が保存されやすい</td><td>40-80字 + リンク</td></tr>
+                <tr><td>拡散の鍵</td><td>保存・滞在時間</td><td>シェア・コメント</td></tr>
+                <tr><td>NG</td><td>同じタグ連投→シャドウバン</td><td>画像内テキスト20%超</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h2>図解：なぜ「最初の1時間」が勝負なのか</h2></div>
+          <div class="card-b small" style="display:grid;gap:10px">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span class="badge">投稿</span> → <span class="badge">フォロワーの10%に試し配信</span> → <span class="badge" style="background:var(--ok);color:white;border-color:var(--ok)">保存/コメントが多ければ</span> → <span class="badge" style="background:linear-gradient(135deg,var(--accent2),var(--accent));color:white;border-color:transparent">発見タブで大拡散</span>
+            </div>
+            <div class="callout"><div>💡</div><div>だから <b>「投稿直後30分でコメント返信」「保存を促す一文」</b> が重要。このツールはその2つを自動でチェックします。</div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div style="border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card2)"><strong style="color:var(--ok)">◎ 伸びる投稿</strong><div class="small">1行目で心を掴む → 改行で読みやすい → 価値提供 → 保存CTA。画像は顔 or ビフォーアフター。</div></div>
+              <div style="border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card2)"><strong style="color:var(--accent)">✕ 伸びない投稿</strong><div class="small">宣伝だけ・長文の塊・ハッシュタグだけ・画像に文字詰め込み。</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h2>用語集 — カーソルで説明 <span class="help" data-tip="この用語集は全タブから参照できます">?</span></h2></div>
+          <div class="card-b">
+            <div class="gloss" id="gloss"></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:18px">
+        <div class="card" style="border-color:var(--accent)">
+          <div class="card-h"><h2>🚀 はじめての5ステップ（クリックで進む）</h2><span class="badge" id="stepBadge">1 / 5</span></div>
+          <div class="card-b" style="display:grid;gap:12px">
+            <div class="stepper" id="stepper"></div>
+            <div id="stepBody"></div>
+            <div class="row" style="justify-content:space-between">
+              <button class="btn btn-ghost" onclick="prevStep()">戻る</button>
+              <button class="btn btn-primary" onclick="nextStep()">次へ →</button>
+            </div>
+            <div class="small">完了すると「統合コンポーザー」に例文が自動セットされます。</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h2>最初の1週間のチェックリスト</h2><span class="badge" id="checkProgress">0/8</span></div>
+          <div class="card-b">
+            <div class="progress" style="border-radius:999px;overflow:hidden;margin-bottom:10px"><i id="checkBar" style="width:0%"></i></div>
+            <ul class="check" id="beginnerChecks"></ul>
+            <button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="gen30Plan()">📅 30日投稿プランを自動生成</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h2>よくある質問</h2></div>
+          <div class="card-b" style="padding:0">
+            <div class="accordion" id="faq"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h2>NG例 → OK例（初心者がやりがち）</h2></div>
+          <div class="card-b" style="display:grid;gap:10px" id="ngok"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 追加: 0-90日ロードマップ -->
+    <div class="card" style="margin-top:18px">
+      <div class="card-h"><h2>🗓️ 0-90日ロードマップ — 何をいつやる？</h2><span class="badge">保存推奨</span></div>
+      <div class="card-b">
+        <div class="timeline" id="roadmap"></div>
+        <div class="small" style="margin-top:10px">この通りに進めれば3ヶ月で「毎回保存されるアカウント」になります。週3投稿を守ることが最重要。</div>
+      </div>
+    </div>
+
+    <!-- 追加: プロフィール最適化 -->
+    <div class="grid2" style="margin-top:18px">
+      <div class="card">
+        <div class="card-h"><h2>👤 プロフィール最適化 15点チェック</h2><span class="badge" id="profProgress">0/15</span></div>
+        <div class="card-b">
+          <div class="progress" style="border-radius:999px;overflow:hidden;margin-bottom:10px"><i id="profBar" style="width:0%"></i></div>
+          <ul class="check" id="profChecks"></ul>
+          <div class="callout" style="margin-top:10px"><div>💡</div><div class="small"><b>プロが見る3秒ルール:</b> 初訪問の人は3秒で「誰向け？何が得られる？信頼できる？」を判断。アイコン→名前→プロフィール文→ハイライト→直近9枚が全て揃っているか確認。</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>📅 季節ネタカレンダー（保存してネタ切れ防止）</h2></div>
+        <div class="card-b">
+          <div class="season-grid" id="seasonGrid"></div>
+          <div class="small" style="margin-top:10px">季節に合わせた投稿は保存・シェアが2倍。上の月をクリックでアイデアをコンポーザーにセットできます。</div>
+          <table class="table" style="margin-top:10px"><thead><tr><th>時期</th><th>伸びるテーマ例</th></tr></thead><tbody>
+            <tr><td>1-3月</td><td>新年目標、確定申告、卒業、春準備</td></tr>
+            <tr><td>4-6月</td><td>新生活、GW、梅雨対策、父の日</td></tr>
+            <tr><td>7-9月</td><td>夏休み、お中元、夏バテ、防災</td></tr>
+            <tr><td>10-12月</td><td>ハロウィン、紅葉、年末大掃除、クリスマス</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 追加: 成功事例 -->
+    <div class="card" style="margin-top:18px">
+      <div class="card-h"><h2>🏆 バズ事例 3選 — なぜ伸びた？真似できるポイント</h2></div>
+      <div class="card-b">
+        <div class="case" id="caseStudies"></div>
+      </div>
+    </div>
+
+    <!-- 追加: 法律・注意 -->
+    <div class="grid2" style="margin-top:18px">
+      <div class="card">
+        <div class="card-h"><h2>⚠️ 初心者がやりがちな規約違反と法律</h2></div>
+        <div class="card-b small" style="display:grid;gap:8px">
+          <div style="padding:10px;background:rgba(225,48,108,.12);border:1px solid rgba(225,48,108,.3);border-radius:12px"><strong>NG: 他人の写真を無断使用</strong><br>フリー素材以外は許可必須。発見されるとアカウント停止や損害賠償。</div>
+          <div style="padding:10px;background:rgba(225,48,108,.12);border:1px solid rgba(225,48,108,.3);border-radius:12px"><strong>NG: Before/Afterで誤認させる加工</strong><br>美容・ダイエットは景表法違反のリスク。加工は明記を。</div>
+          <div style="padding:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px"><strong>OK: 引用は出典明記</strong><br>ニュースやデータは「出典：〇〇」と書けば信頼UP + 安全。</div>
+          <div style="padding:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px"><strong>OK: 広告は #PR を最初に</strong><br>ステマ規制で必須。隠すと炎上・罰則。</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>🔧 トラブルシューティング</h2></div>
+        <div class="card-b" style="padding:0">
+          <div class="accordion" id="troubles"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 追加: チートシート -->
+    <div class="card" style="margin-top:18px">
+      <div class="card-h"><h2>📋 1枚でわかるチートシート & ショートカット</h2><span class="badge">印刷推奨</span></div>
+      <div class="card-b" style="display:grid;gap:12px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <table class="table"><thead><tr><th>項目</th><th>目安</th></tr></thead><tbody>
+            <tr><td>投稿頻度</td><td>週3回（月水金19時）</td></tr>
+            <tr><td>文字数 IG</td><td>120-180字</td></tr>
+            <tr><td>文字数 FB</td><td>40-80字 + リンク</td></tr>
+            <tr><td>ハッシュタグ IG</td><td>15-25個</td></tr>
+            <tr><td>ハッシュタグ FB</td><td>3個まで</td></tr>
+            <tr><td>画像サイズ</td><td>1080×1350</td></tr>
+            <tr><td>ER優秀</td><td>5%以上</td></tr>
+          </tbody></table>
+          <table class="table"><thead><tr><th>ショートカット</th><th>動作</th></tr></thead><tbody>
+            <tr><td><span class="kbd">Ctrl</span>+<span class="kbd">Enter</span></td><td>カレンダーに追加</td></tr>
+            <tr><td><span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">C</span></td><td>IG用コピー</td></tr>
+            <tr><td>ドラッグ&ドロップ</td><td>画像をプレビューに</td></tr>
+            <tr><td>クリック</td><td>ヒートマップで時間セット</td></tr>
+            <tr><td>エクスポート</td><td>全データをJSON保存</td></tr>
+          </tbody></table>
+        </div>
+        <div class="row"><button class="btn btn-ghost" onclick="window.print()">🖨️ このページを印刷</button><button class="btn btn-dark" onclick="switchTab('manual')">📖 詳細マニュアルを開く →</button></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 使い方マニュアル（新設） -->
+  <section id="tab-manual" class="tab">
+    <div class="guide-toc">
+      <strong class="small" style="align-self:center">目次:</strong>
+      <button class="pill" onclick="document.getElementById('man-flow').scrollIntoView({behavior:'smooth'})">全体フロー</button>
+      <button class="pill" onclick="document.getElementById('man-composer').scrollIntoView({behavior:'smooth'})">コンポーザー</button>
+      <button class="pill" onclick="document.getElementById('man-hashtag').scrollIntoView({behavior:'smooth'})">ハッシュタグ</button>
+      <button class="pill" onclick="document.getElementById('man-calendar').scrollIntoView({behavior:'smooth'})">カレンダー</button>
+      <button class="pill" onclick="document.getElementById('man-analytics').scrollIntoView({behavior:'smooth'})">分析</button>
+      <button class="pill" onclick="document.getElementById('man-toolkit').scrollIntoView({behavior:'smooth'})">ツールキット</button>
+    </div>
+
+    <div class="card" style="margin-top:12px" id="man-flow">
+      <div class="card-h"><h2>🔄 全体フロー — 1回30分で1週間分を作るバッチ術</h2><span class="badge">最高効率</span></div>
+      <div class="card-b" style="display:grid;gap:12px">
+        <div class="flow">
+          <span class="f">① ガイドで学ぶ<br><span class="small">5分</span></span><span class="arr">→</span>
+          <span class="f">② コンポーザーで3本作成<br><span class="small">15分</span></span><span class="arr">→</span>
+          <span class="f">③ カレンダーで予約<br><span class="small">5分</span></span><span class="arr">→</span>
+          <span class="f">④ 投稿後30分で返信<br><span class="small">毎日3分</span></span><span class="arr">→</span>
+          <span class="f">⑤ 週末に分析<br><span class="small">5分</span></span>
+        </div>
+        <div class="callout"><div>💡</div><div class="small"><b>初心者の黄金パターン:</b> 日曜に3本を一括作成 → 月水金19時に自動投稿 → 毎回30分だけ返信。これで週3時間を週30分に短縮。バラバラに作るより3倍速い。</div></div>
+        <table class="table"><thead><tr><th>曜日</th><th>やること</th><th>所要</th></tr></thead><tbody>
+          <tr><td>日曜</td><td>3本を一括作成してカレンダーにセット</td><td>30分</td></tr>
+          <tr><td>月・水・金</td><td>投稿後30分だけコメント返信</td><td>各3分</td></tr>
+          <tr><td>土曜</td><td>インサイトを見て来週のネタを決める</td><td>10分</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:18px">
+      <div class="card" id="man-composer">
+        <div class="card-h"><h2>① 統合コンポーザーの使い方（詳細）</h2></div>
+        <div class="card-b small" style="display:grid;gap:10px">
+          <div class="timeline">
+            <div class="tl"><b>1</b><div><strong>目的を選ぶ</strong><div>迷ったら「集客」か「保存数UP」。目的でスコアの採点基準が変わります。</div></div></div>
+            <div class="tl"><b>2</b><div><strong>テンプレートを選ぶ</strong><div>12種から選択。〇〇を自分の言葉に置き換えるだけ。初心者は「ノウハウ/3選」が最も簡単。</div></div></div>
+            <div class="tl"><b>3</b><div><strong>キャプションを書く</strong><div>1行目は必ずフック（12-40文字）。2行目以降は「価値提供→CTA」の順。右のプレビューで「もっと見る」で隠れないか確認。</div></div></div>
+            <div class="tl"><b>4</b><div><strong>ハッシュタグとCTA</strong><div>タグはカンマ区切り。CTAは「保存してね」を必ず入れる。スコア80点以上でOK。</div></div></div>
+            <div class="tl"><b>5</b><div><strong>画像をセット</strong><div>ドラッグ&ドロップ対応。比率は4:5推奨。セーフエリア確認で切れを防止。</div></div></div>
+            <div class="tl"><b>6</b><div><strong>コピー or カレンダーへ</strong><div>IG用/FB用で自動変換。カレンダー追加で予約完了。</div></div></div>
+          </div>
+          <div class="callout"><div>🎯</div><div><b>上級テク:</b> トーンを「知的・解説」にするとFBでシェアされやすく、「お得・煽り」はIGで保存されやすい。</div></div>
+        </div>
+      </div>
+      <div class="card" id="man-hashtag">
+        <div class="card-h"><h2>② ハッシュタグLABの使い方</h2></div>
+        <div class="card-b small" style="display:grid;gap:10px">
+          <div class="timeline">
+            <div class="tl"><b>1</b><div><strong>キーワード入力 → 生成</strong><div>例：「カフェ」→ ビッグ/ミドル/スモールが自動で黄金比ミックス。</div></div></div>
+            <div class="tl"><b>2</b><div><strong>クリックで選択</strong><div>15-25個が目安。同じタグばかり選ばず混ぜる。</div></div></div>
+            <div class="tl"><b>3</b><div><strong>監査 → 適用</strong><div>禁止タグや重複をチェックしてからコンポーザーへ適用。</div></div></div>
+          </div>
+          <ul style="margin-left:16px">
+            <li>ビッグ（100万+）: 発見用だが埋もれやすい → 3割</li>
+            <li>ミドル（10万）: 安定して見られる → 4割</li>
+            <li>スモール（1万）: 上位表示狙い → 3割</li>
+          </ul>
+          <div style="padding:8px;background:var(--card2);border:1px solid var(--line);border-radius:10px">初心者は必ず <b>地域タグ</b> を入れる: #渋谷カフェ #名古屋美容室</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:18px">
+      <div class="card" id="man-calendar">
+        <div class="card-h"><h2>③ カレンダーの使い方</h2></div>
+        <div class="card-b small" style="display:grid;gap:10px">
+          <div>ヒートマップの <b>濃いピンク◎</b> がゴールデンタイム。クリックで日時が自動セット。</div>
+          <ul style="margin-left:16px">
+            <li>平日: 12時（昼休み）/ 19-21時（帰宅後）</li>
+            <li>土日: 10時（朝）/ 20-21時（夜）</li>
+            <li>同時投稿が基本だが、FBは+1時間ずらすとリーチが最大化（stagger）</li>
+          </ul>
+          <div class="callout"><div>⏰</div><div>初心者は <b>月・水・金 19時</b> を固定。AIが学習して届きやすくなる。</div></div>
+          <div>「30日プラン生成」で10本を3日ごとに自動配置 → あとは1本ずつ本文を差し替え。</div>
+        </div>
+      </div>
+      <div class="card" id="man-analytics">
+        <div class="card-h"><h2>④ 分析ダッシュボードの使い方</h2></div>
+        <div class="card-b small" style="display:grid;gap:10px">
+          <div><b>ERの見方:</b> 5%以上=優秀 / 3-5%=普通 / 3%以下=要改善。色で自動判定。</div>
+          <ol style="margin-left:16px">
+            <li>アプリのインサイトから「リーチ」「いいね」「保存」などを入力</li>
+            <li>「追加」でERと保存率を自動計算</li>
+            <li>チャートで推移を確認、勝ち筋レコメンドを読む</li>
+            <li>ベスト投稿の型を次回も再利用</li>
+          </ol>
+          <div style="padding:8px;background:var(--card2);border:1px solid var(--line);border-radius:10px"><b>初心者は保存率だけ見ればOK:</b> 1%以上なら合格。低い→「保存してね」CTAを強化。</div>
+          <button class="btn btn-ghost" onclick="switchTab('analytics');addExampleData()">📊 サンプルで体験する →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px" id="man-toolkit">
+      <div class="card-h"><h2>⑤ ツールキットの活用 & 運用ルーティン</h2></div>
+      <div class="card-b" style="display:grid;gap:12px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="small"><strong>毎日のルーティン（3分）</strong><br>• ストーリーズ1件<br>• 投稿があれば30分で返信<br>• 他人の投稿に5件コメント（発見されやすくなる）</div>
+          <div class="small"><strong>毎週のルーティン（30分）</strong><br>• 日曜に3本一括作成<br>• ヒートマップで時間セット<br>• 前週のERを確認</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div style="padding:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px" class="small"><strong>画像ルール:</strong> 1080×1350縦長で統一。文字は4語まで。自然光で撮る。</div>
+          <div style="padding:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px" class="small"><strong>文章ルール:</strong> 1行目フック / 2行目空行 / 価値提供 / 最後にCTA。</div>
+        </div>
+        <div class="row"><button class="btn btn-dark" onclick="switchTab('toolkit')">ツールキットを開く →</button><button class="btn btn-ghost" onclick="switchTab('composer')">コンポーザーで作る →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPOSER -->
+  <section id="tab-composer" class="tab">
+    <div class="callout novice-only" style="margin-bottom:12px"><div>🌱</div><div class="small"><b>初心者向け：</b> 下の「目的」を選ぶ → テンプレートを選ぶ → 〇〇を書き換える だけでプロ級の投稿ができます。右のプレビューで「見た目」を確認しながら進めてね。 <a href="#" onclick="switchTab('guide');return false">用語がわからない時はガイドへ</a></div></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-h"><h2>投稿を作成 — 1回で2媒体最適化 <span class="help" data-tip="InstagramとFacebookで最適な形が違います。ここで1回書けば、両方に最適化された文章を自動生成します。">?</span></h2><span class="badge" id="saveState">自動保存 ✓</span></div>
+        <div class="card-b" style="display:grid;gap:14px">
+          <div>
+            <label>目的を選ぶ <span class="help" data-tip="目的で文章の型が変わります。迷ったら「集客」か「保存数UP」がおすすめ。">?</span></label>
+            <div class="row" style="margin-top:6px">
+              <span class="pill active" data-goal="集客">集客</span>
+              <span class="pill" data-goal="保存">保存数UP</span>
+              <span class="pill" data-goal="拡散">拡散</span>
+              <span class="pill" data-goal="販売">販売</span>
+              <span class="pill" data-goal="採用">採用</span>
+            </div>
+            <div class="small novice-only" style="margin-top:6px">集客=新しいお客様に見つけてもらう / 保存=後で見返してもらう（IGで最重要）/ 拡散=シェアしてもらう</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div><label>テンプレート <span class="help" data-tip="プロが使う型を12種用意。選ぶだけで文章の骨組みが入ります。">?</span></label><select id="tpl"></select></div>
+            <div><label>トーン</label><select id="tone"><option>プロ / 信頼</option><option>カジュアル / 親しみ</option><option>エモーショナル</option><option>お得・煽り</option><option>知的・解説</option><option>初心者向け / やさしい</option></select></div>
+          </div>
+          <details class="accordion novice-only" open style="border-radius:12px"><summary>テンプレートの使い方（初心者向け）</summary><div class="a-body" style="padding:12px">テンプレを選ぶ → 〇〇の部分を自分の言葉に置き換える → 右のプレビューで確認 → スコアが80点以上で投稿OK。最初は「ノウハウ / 3選」か「ビフォーアフター」が一番簡単です。</div></details>
+          <div><label>キャプション <span class="help" data-tip="1行目が最重要。スマホでは2行目以降が「もっと見る」で隠れます。">?</span> <span class="small" style="margin-left:auto">1行目=フック / 2行目以降=価値提供 → CTA</span></label><textarea id="caption" placeholder="例：【3秒でわかる】インスタ×Facebook同時攻略の裏側...&#10;1行目は“続きを読みたくなる”フックを。&#10;2行目以降は価値提供 → CTAの順で。"></textarea>
+            <div class="row" style="justify-content:space-between;margin-top:6px">
+              <span class="muted" id="charInfo">0 文字</span>
+              <span class="muted">IG最適: 120-180文字 / FB最適: 40-80文字 + リンク</span>
+            </div>
+          </div>
+          <div><label>ハッシュタグ <span class="help" data-tip="Instagramで見つけてもらうためのキーワード。#をつけて検索される。Facebookでは3個まででOK。">?</span>（カンマ区切り / 自動で#付与）</label><input id="tags" placeholder="カフェ, 東京カフェ, インスタ映え">
+            <div class="small novice-only">例：カフェなら「カフェ, 東京カフェ, 渋谷カフェ」。詳しくは「ハッシュタグLAB」で自動生成できます。</div>
+          </div>
+          <div><label>リンク / CTA <span class="help" data-tip="CTA=行動してほしいことを一言で。『保存してね』『コメントで教えて』など。">?</span></label><input id="cta" placeholder="例：プロフィールのリンクから / コメントで『資料』と送信"></div>
+          <div><label>画像（ドラッグ&ドロップ対応） <span class="help" data-tip="Instagramは縦長(1080×1350)、Facebookは横長(1200×630)が最も綺麗に見えます。">?</span></label>
+            <input type="file" id="imgInput" accept="image/*">
+            <div class="row" style="margin-top:8px">
+              <select id="ratio" style="max-width:240px"><option value="1">1:1 (正方形・初心者向け)</option><option value="1.25">4:5 (縦長・IGおすすめ)</option><option value="1.91">1.91:1 (横長・FB)</option><option value="0.8">4:5→1:1 セーフエリア確認</option></select>
+              <span class="small">推奨: IG 1080×1350 / FB 1200×630</span>
+            </div>
+          </div>
+          <div class="score">
+            <div class="circle" id="scoreCircle"><span id="scoreNum">--</span></div>
+            <div><div style="font-weight:800" id="scoreLabel">スコアリング中...</div><div class="small" id="scoreDetail">フック / 改行 / 絵文字 / CTA / 長さを採点</div><div class="small novice-only" id="scoreAdvice"></div></div>
+            <div style="margin-left:auto" class="row"><button class="btn btn-ghost" onclick="optimizeCaption()">✦ 自動改善</button><button class="btn btn-primary" onclick="addToCalendar()">カレンダーに追加 →</button></div>
+          </div>
+          <div class="row">
+            <button class="btn btn-dark" onclick="copyFor('ig')">IG用をコピー</button>
+            <button class="btn btn-fb" onclick="copyFor('fb')">FB用をコピー</button>
+            <button class="btn btn-ghost" onclick="copyBoth()">2媒体まとめてコピー</button>
+          </div>
+          <ul class="check" id="checklist"></ul>
+          <div class="card novice-only" style="background:var(--card2)"><div class="card-b small"><strong>初心者チェック：投稿前にこれだけ確認</strong><br>□ 1行目が「え、何？」と思わせる？ □ 改行で読みやすい？ □ 最後に「保存してね」がある？ 3つ揃えば80点！</div></div>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:18px">
+        <div class="card">
+          <div class="card-h"><h2>リアルタイムプレビュー <span class="help" data-tip="実際にスマホでどう見えるかを再現。左がInstagram、右がFacebook。">?</span></h2><div class="row"><span class="badge">IG</span><span class="badge" style="background:var(--fb);color:white;border-color:var(--fb)">FB</span></div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px">
+            <div class="preview" id="prevIG">
+              <div class="preview-head"><div class="avatar"></div><div><div style="font-weight:800;font-size:12px">your_brand</div><div class="small">東京 • 1分前</div></div><div style="margin-left:auto">⋯</div></div>
+              <div class="preview-img" id="prevImgIG"><span>画像なし — 1:1 プレビュー</span></div>
+              <div class="preview-body" id="prevBodyIG"></div>
+            </div>
+            <div class="preview" id="prevFB">
+              <div class="preview-head"><div class="avatar" style="background:var(--fb)"></div><div><div style="font-weight:800;font-size:12px">Your Page</div><div class="small">フォロワー 12,345 • 今</div></div></div>
+              <div class="preview-img" id="prevImgFB" style="aspect-ratio:1.91/1"><span>FBは横長でトリミング確認</span></div>
+              <div class="preview-body" id="prevBodyFB" style="font-size:13px"></div>
+            </div>
+          </div>
+          <div class="card-b small">IGは最初の2行が勝負（「もっと見る」前でフック）。FBはリンクと共感コメントが伸びる。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h2>効率ブースター</h2><span class="badge">時短</span></div>
+          <div class="card-b" style="display:grid;gap:10px">
+            <div class="row">
+              <button class="btn btn-ghost" onclick="insertHook()">フックを挿入</button>
+              <button class="btn btn-ghost" onclick="insertCTA()">CTAを挿入</button>
+              <button class="btn btn-ghost" onclick="formatCaption()">改行・絵文字整形</button>
+              <button class="btn btn-ghost" onclick="autoEmoji()">絵文字を自動付与</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div class="card" style="background:var(--card2)"><div class="card-b"><div class="small">IG 文字数</div><strong id="igLen">0 / 2200</strong><div class="small" id="igLenMsg">最適まであと120文字</div></div></div>
+              <div class="card" style="background:var(--card2)"><div class="card-b"><div class="small">FB 文字数</div><strong id="fbLen">0</strong><div class="small">リンク付きは短く</div></div></div>
+            </div>
+            <div class="small">ショートカット: Ctrl+Enterでカレンダー追加 / Ctrl+Shift+CでIGコピー</div>
+          </div>
+        </div>
+
+        <div class="card novice-only">
+          <div class="card-h"><h2>💡 初心者：最初はこの3本から</h2></div>
+          <div class="card-b small" style="display:grid;gap:8px">
+            <div><b>1. 自己紹介</b> — あなたは何者で、誰のどんな悩みを解決できる？</div>
+            <div><b>2. ノウハウ1つ</b> — 今日からできる小さなコツを3つ</div>
+            <div><b>3. お客様の声 or ビフォーアフター</b> — 信頼が生まれる</div>
+            <div class="row"><button class="btn btn-ghost" onclick="loadStarter(0)">自己紹介をセット</button><button class="btn btn-ghost" onclick="loadStarter(1)">ノウハウをセット</button><button class="btn btn-ghost" onclick="loadStarter(2)">ビフォーアフターをセット</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HASHTAG -->
+  <section id="tab-hashtag" class="tab">
+    <div class="callout novice-only" style="margin-bottom:12px"><div>🔍</div><div class="small"><b>ハッシュタグとは？</b> 投稿に付ける「検索キーワード」。例：カフェの写真に #東京カフェ を付けると、カフェを探している人に見つけてもらえます。Instagramは最大30個、Facebookは3個までが目安。</div></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-h"><h2>ハッシュタグLAB — 黄金比で自動生成 <span class="help" data-tip="大きいタグ(100万件)で発見、真ん中のタグ(10万件)で安定、小さいタグ(1万件)で上位表示を狙う。混ぜるのがコツ。">?</span></h2><span class="badge">IG 30件まで</span></div>
+        <div class="card-b" style="display:grid;gap:12px">
+          <label>メインキーワード</label>
+          <div class="row"><input id="kw" placeholder="例：カフェ / 美容室 / 不動産 / 塾 / ハンドメイド" style="flex:1"><button class="btn btn-primary" onclick="genTags()">生成</button></div>
+          <div class="row" id="tagCats"></div>
+          <div id="tagOut" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <span class="small" id="tagCount">0 / 30</span>
+            <span class="row"><button class="btn btn-ghost" onclick="copyTags()">タグをコピー</button><button class="btn btn-dark" onclick="applyTags()">コンポーザーに適用</button></span>
+          </div>
+          <div class="small">黄金比: ビッグ30% / ミドル40% / スモール30%。FBは3-5個まで、IGは15-25個が今の推奨。</div>
+          <div class="novice-only card" style="background:var(--card2)"><div class="card-b small">初心者は <b>「自分の地域 + 業種」</b> のタグを必ず入れてね。例：#渋谷カフェ #表参道美容室 #名古屋不動産</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>禁止タグ & 競合チェック <span class="help" data-tip="使ってはいけないタグや、同じタグの連投はペナルティになります。">?</span></h2></div>
+        <div class="card-b" style="display:grid;gap:12px">
+          <textarea id="checkTags" placeholder="#タグを貼り付けてチェック"></textarea>
+          <button class="btn btn-ghost" onclick="auditTags()">監査する</button>
+          <div id="auditRes" class="small"></div>
+          <div class="card" style="background:var(--card2)"><div class="card-b small">
+            <strong>攻略メモ:</strong><br>
+            • 同じタグの連投はシャドウバン → 3パターン回す<br>
+            • FBはハッシュタグより本文にキーワード<br>
+            • 投稿後1時間の保存・コメントが伸びると拡散
+          </div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <div class="card-h"><h2>業種別：おすすめタグ例（クリックでコピー）</h2></div>
+      <div class="card-b" id="industryTags" style="display:grid;gap:12px"></div>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section id="tab-calendar" class="tab">
+    <div class="callout novice-only" style="margin-bottom:12px"><div>⏰</div><div class="small"><b>なぜ時間が大事？</b> みんながスマホを見る時間に投稿すると、最初の1時間で反応が集まり、AIが「人気投稿」と判断して多くの人に広めてくれます。深夜投稿は誰にも見られずに埋もれます。</div></div>
+    <div class="card">
+      <div class="card-h"><h2>最高効率カレンダー — ゴールデンタイムに自動配置 <span class="help" data-tip="濃いピンクが最も反応が良い時間。クリックでその時間をセットできます。">?</span></h2><span class="badge">JST</span></div>
+      <div class="card-b">
+        <div class="heat" id="heat"></div>
+        <div class="small" style="margin:8px 0">濃いほど反応率が高い（日本平均: 平日11-13時 / 19-22時、土日10-11時 / 20-22時）。IGとFB同時が効率最大だが、FBは+1時間遅らせると重複回避。</div>
+        <div style="display:grid;grid-template-columns:320px 1fr;gap:14px">
+          <div style="display:grid;gap:10px">
+            <label>投稿をスケジュール <span class="help" data-tip="未来の日時を予約。初心者はまず週3件を固定曜日で。">?</span></label>
+            <input type="datetime-local" id="schedAt">
+            <select id="schedPlatform"><option value="both">IG + FB 同時（おすすめ）</option><option value="ig">IGのみ</option><option value="fb">FBのみ</option><option value="stagger">効率重視: IG→1時間後FB</option></select>
+            <label>ステータス</label><select id="schedStatus"><option>予定</option><option>投稿済み</option><option>要修正</option></select>
+            <button class="btn btn-primary" onclick="saveSchedule()">保存</button>
+            <button class="btn btn-ghost" onclick="suggestTimes()">⚡ 最適時間を提案</button>
+            <button class="btn btn-ghost novice-inline" onclick="gen30Plan()">📅 初心者30日プランを生成</button>
+            <div class="small">保存は自動。初心者は週3件（月・水・金 19時）から始めよう。</div>
+          </div>
+          <div>
+            <div class="row" style="justify-content:space-between"><strong>今週のキュー</strong><button class="btn btn-ghost" onclick="clearDone()">完了をクリア</button></div>
+            <table class="table"><thead><tr><th>日時</th><th>媒体</th><th>冒頭</th><th>状態</th><th></th></tr></thead><tbody id="queue"></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card novice-only" style="margin-top:18px"><div class="card-h"><h2>初心者の投稿頻度ガイド</h2></div><div class="card-b" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+      <div style="border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:12px"><strong>週2-3回 ◎</strong><div class="small">初心者の最適。無理なく続けられる。1投稿の質を上げる。</div></div>
+      <div style="border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:12px"><strong>毎日 △</strong><div class="small">ネタ切れで質が落ちる。アルゴリズム的にも週3-5が最適。</div></div>
+      <div style="border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:12px"><strong>週1 ×</strong><div class="small">忘れられる。最低週2は必要。</div></div>
+    </div></div>
+  </section>
+
+  <!-- ANALYTICS -->
+  <section id="tab-analytics" class="tab">
+    <div class="callout novice-only" style="margin-bottom:12px"><div>📊</div><div class="small"><b>分析は難しくない！</b> 最初は <b>ER（エンゲージ率）</b> だけ見ればOK。ER = 見た人の何%が反応したか。5%以上なら優秀、3%以下なら改善のサイン。下のフォームに数字を入れるだけで自動計算します。</div></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-h"><h2>手動入力でOK — 即座にER算出 <span class="help" data-tip="Instagramのインサイト or Facebookのインサイトから数字をコピペ。">?</span></h2><span class="badge">計算は自動</span></div>
+        <div class="card-b" style="display:grid;gap:12px">
+          <div class="novice-only card" style="background:var(--card2)"><div class="card-b small"><strong>数字の見方（初心者）：</strong> インスタアプリ → プロフィール → ≡ → インサイト → 投稿を選択 → 「リーチ」「いいね」などが見られます。Facebookはページの「インサイト」から。</div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+            <div><label>媒体</label><select id="aPlat"><option>IG</option><option>FB</option></select></div>
+            <div><label>リーチ <span class="help" data-tip="投稿を見た人数">?</span></label><input id="aReach" type="number" placeholder="例 5000"></div>
+            <div><label>フォロワー</label><input id="aFol" type="number" placeholder="例 1200"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px">
+            <div><label>いいね</label><input id="aLike" type="number"></div>
+            <div><label>コメント</label><input id="aCom" type="number"></div>
+            <div><label>保存 <span class="help" data-tip="IGで最重要！">?</span></label><input id="aSave" type="number"></div>
+            <div><label>シェア</label><input id="aShare" type="number"></div>
+          </div>
+          <div><label>メモ（内容タイプ）</label><input id="aMemo" placeholder="例：リール / カルーセル / ノウハウ"></div>
+          <div class="row"><button class="btn btn-primary" onclick="addMetric()">追加して分析</button><button class="btn btn-ghost" onclick="addExampleData()">📊 サンプルデータを試す</button></div>
+          <table class="table"><thead><tr><th>媒体</th><th>ER</th><th>保存率</th><th>メモ</th><th></th></tr></thead><tbody id="aRows"></tbody></table>
+        </div>
+      </div>
+      <div style="display:grid;gap:18px">
+        <div class="card"><div class="card-h"><h2>推移チャート</h2></div><div class="card-b"><div class="canvas-wrap"><canvas id="chart" width="520" height="220"></canvas></div><div class="small" id="insight" style="margin-top:8px"></div>
+          <div class="novice-only" style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-size:11px;text-align:center">
+            <div style="padding:6px;border-radius:8px;background:rgba(0,208,132,.15);border:1px solid rgba(0,208,132,.3)">5%以上<br><strong>優秀</strong></div>
+            <div style="padding:6px;border-radius:8px;background:rgba(255,174,0,.15);border:1px solid rgba(255,174,0,.3)">3-5%<br><strong>普通</strong></div>
+            <div style="padding:6px;border-radius:8px;background:rgba(225,48,108,.15);border:1px solid rgba(225,48,108,.3)">3%以下<br><strong>要改善</strong></div>
+          </div>
+        </div></div>
+        <div class="card"><div class="card-h"><h2>勝ち筋レコメンド</h2></div><div class="card-b small" id="reco">データを2件以上入れると、勝ちパターンを自動抽出します。サンプルデータでお試しを。</div></div>
+        <div class="card novice-only"><div class="card-h"><h2>ERが低い時の改善3点セット</h2></div><div class="card-b small">
+          1. 1行目を「え？」と思わせるフックに変える<br>
+          2. 画像を「顔・手・ビフォーアフター」に変える<br>
+          3. 最後に「保存してね」を必ず入れる<br>
+          この3つで平均ERは2倍になります。
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLKIT -->
+  <section id="tab-toolkit" class="tab">
+    <div class="grid2">
+      <div class="card"><div class="card-h"><h2>サイズ & セーフエリア一括チェック <span class="help" data-tip="画像サイズを間違えると切れたりぼやけたりします。">?</span></h2></div>
+        <div class="card-b" style="display:grid;gap:10px">
+          <table class="table"><thead><tr><th>用途</th><th>推奨</th><th>NG例</th></tr></thead><tbody>
+            <tr><td>IG フィード正方形</td><td>1080×1080 (1:1)</td><td>横長は上下が切れる</td></tr>
+            <tr><td>IG フィード縦長 ★初心者向け</td><td>1080×1350 (4:5)</td><td>1350超は切れる</td></tr>
+            <tr><td>IG ストーリーズ/リール</td><td>1080×1920 (9:16)</td><td>文字は中央寄せ</td></tr>
+            <tr><td>FB フィード/リンク</td><td>1200×630 (1.91:1)</td><td>テキスト20%以上NG</td></tr>
+          </tbody></table>
+          <div class="small">初心者は全部 <b>1080×1350</b> で作ればIG/FB両方で綺麗に見えます。</div>
+        </div>
+      </div>
+      <div class="card"><div class="card-h"><h2>運用チェックリスト — 最高効率</h2></div>
+        <div class="card-b">
+          <ul class="check" id="opChecks"></ul>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px"><div class="card-h"><h2>フック & CTA ライブラリ（ワンクリック挿入）</h2><span class="badge">初心者はここから選ぶだけでOK</span></div>
+      <div class="card-b" style="display:grid;gap:12px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div><strong class="small">フック集 — 1行目に使う</strong><div id="hooks" class="row" style="margin-top:8px"></div></div>
+          <div><strong class="small">CTA集 — 最後の一文に使う</strong><div id="ctas" class="row" style="margin-top:8px"></div></div>
+        </div>
+        <div class="small">使い分け: IGは「保存して後で見返して」、FBは「コメントで教えて / シェアして」が強い。</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px"><div class="card-h"><h2>コンテンツアイデア自動生成（ネタ切れ防止）</h2></div>
+      <div class="card-b" style="display:grid;gap:12px">
+        <div class="row"><input id="ideaKw" placeholder="例：美容室、カフェ、塾、不動産" style="flex:1"><button class="btn btn-primary" onclick="genIdeas()">アイデアを生成</button></div>
+        <div id="ideaOut" style="display:grid;gap:8px"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="onboard" id="onboard" onclick="if(event.target===this) closeOnboard()">
+  <div class="onboard-card">
+    <div style="padding:20px;display:grid;gap:12px">
+      <div style="font-size:28px">👋 はじめての方へ</div>
+      <div style="font-weight:800;font-size:18px">InstagramとFacebook、どっちから始めればいい？</div>
+      <div class="small">答え：<b>両方同時に、1回の作業で。</b> このツールは同じ文章を2つの形に自動変換して、最も見られる時間に投稿・分析までを1画面で完結します。</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:12px"><strong>🌱 初心者</strong><div class="small">ガイド → テンプレを選んで〇〇を書き換えるだけ。スコア80点で投稿OK。</div></div>
+        <div style="border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:12px"><strong>🚀 上級者</strong><div class="small">右上のトグルをOFFでシンプル表示。バッチ作成・分析に集中。</div></div>
+      </div>
+      <div class="row">
+        <button class="btn btn-primary" style="flex:1" onclick="closeOnboard(true)">はじめる → ガイドを見る</button>
+        <button class="btn btn-ghost" onclick="closeOnboard(false)">スキップしてコンポーザーへ</button>
+      </div>
+      <label style="justify-content:center"><input type="checkbox" id="noShow" style="width:auto"> 次回から表示しない</label>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const LS_KEY='scc_v1';
+const state=JSON.parse(localStorage.getItem(LS_KEY)||'{}');
+let metrics=state.metrics||[];
+let queue=state.queue||[];
+let tagsSel=new Set();
+let isNovice = state.isNovice!==undefined ? state.isNovice : true;
+let step=0;
+
+const tplData=[
+  {id:'knowhow',label:'ノウハウ / 3選（初心者◎）',body:`【知らないと損】〇〇で失敗する人の共通点3選
+
+1. 〇〇を〇〇している
+2. 〇〇を後回し
+3. 〇〇を知らない
+
+実は〇〇するだけで90%解決します。
+保存して後で見返してね。
+コメントで「〇〇」と送ってくれたら詳細送ります。`},
+  {id:'beforeafter',label:'ビフォーアフター',body:`【半年でこう変わった】
+
+Before：〇〇で悩んでた
+After：〇〇が〇〇に
+
+やったことはたった1つ。
+「〇〇を〇〇に変えただけ」
+
+同じ悩みの人はフォローして待ってて。`},
+  {id:'question',label:'質問投げかけ',body:`質問です。
+〇〇と〇〇、どっち派？
+
+私は〇〇派。その理由は…
+
+あなたはどっち？コメントで教えて！`},
+  {id:'self',label:'自己紹介（初心者◎）',body:`はじめまして！
+〇〇をしている〇〇です。
+
+私は〇〇な人の
+「〇〇したいけど〇〇できない」
+を解決しています。
+
+過去の私は〇〇で悩んでいました。
+でも〇〇に出会って変わりました。
+
+同じ悩みの方はフォローして
+一緒に〇〇しましょう！`},
+  {id:'voice',label:'お客様の声',body:`【お客様の声】
+
+〇〇さん（30代・女性）
+「〇〇が〇〇になりました！」
+
+最初は〇〇で悩んでいましたが、
+〇〇を実践した結果…
+
+この方法はコメントで「声」と
+送ってくれた方にシェアします。`},
+  {id:'check3',label:'チェックリスト',body:`当てはまったら要注意⚠️
+□ 〇〇
+□ 〇〇
+□ 〇〇
+
+1つでも当てはまったらコメントで「チェック」と送ってね。`},
+  {id:'news',label:'ニュース解説',body:`【速報】〇〇が発表
+
+要点は3つ
+・〇〇
+・〇〇
+・〇〇
+
+これ、〇〇な人は要注意。
+保存して対策してね。`},
+  {id:'mistake',label:'よくある間違い',body:`9割がやってる間違い
+
+〇〇で〇〇している人、
+実は逆効果です。
+
+正しくは「〇〇」。
+今日から変えるだけで結果が変わります。
+保存して見返してね。`},
+  {id:'routine',label:'ルーティン / 裏側',body:`【私の朝ルーティン】
+
+5:00 起床
+5:30 〇〇
+6:00 〇〇
+
+この〇〇を続けて
+〇〇が変わりました。
+
+あなたのルーティンは何ですか？
+コメントで教えて！`},
+  {id:'compare',label:'比較 / どっちが良い？',body:`〇〇と〇〇、徹底比較！
+
+〇〇：メリット〇〇 / デメリット〇〇
+〇〇：メリット〇〇 / デメリット〇〇
+
+結論：〇〇な人は〇〇がおすすめ。
+保存して選ぶ時に見返してね。`},
+  {id:'sale',label:'販売 / 告知',body:`【募集開始】〇〇
+
+〇〇で悩んでいませんか？
+この〇〇は
+〇〇な方のためのサービスです。
+
+詳細はプロフィールのリンクから
+またはコメントで「詳細」と送ってね。
+先着〇名限定です。`},
+  {id:'story',label:'ストーリー / 失敗談',body:`正直に話します。
+私、〇〇で大失敗しました。
+
+〇〇を〇〇してしまい、
+〇〇なことに…
+
+でもその失敗から学んだ
+「〇〇」が今の私を作りました。
+同じ失敗をしないために保存してね。`},
+  {id:'ranking',label:'ランキング / TOP3',body:`【保存版】〇〇ランキングTOP3
+
+1位：〇〇（理由）
+2位：〇〇（理由）
+3位：〇〇（理由）
+
+私は1位の〇〇がおすすめ。
+あなたはどれが気になる？コメントで教えて！`},
+  {id:'qa',label:'Q&A / 質問回答',body:`【質問回答】よく聞かれる質問
+
+Q. 〇〇は〇〇ですか？
+A. 〇〇です。理由は…
+
+Q. 〇〇はいくらですか？
+A. 〇〇です。
+
+他にも質問があればコメントで！`},
+  {id:'myth',label:'神話崩壊 / 常識を疑う',body:`常識を疑え！
+
+「〇〇は〇〇だと思ってない？」
+実は逆です。
+
+正しくは〇〇。
+知らないと〇〇で損します。
+保存して覚えておいてね。`},
+  {id:'tools',label:'愛用ツール / 3選',body:`【愛用】〇〇で使ってる道具3選
+
+1. 〇〇：〇〇なところが神
+2. 〇〇：コスパ最強
+3. 〇〇：プロも使ってる
+
+詳細はコメントで「道具」と送ってね。`},
+  {id:'season',label:'季節ネタ',body:`【〇月といえば】〇〇の季節
+
+〇〇が〇〇するこの時期、
+〇〇に注意！
+
+対策は3つ
+・〇〇
+・〇〇
+・〇〇
+
+保存して対策してね。`},
+  {id:'live',label:'ライブ告知',body:`【明日20時ライブします】
+
+テーマ：〇〇について話します
+
+・〇〇の裏側
+・〇〇の質問に回答
+・〇〇をプレゼント
+
+通知をONにして待ってて！`},
+  {id:'poll',label:'アンケート / 2択',body:`どっちが好き？
+
+A：〇〇
+B：〇〇
+
+私はA派！
+あなたはどっち？
+
+コメントでAかBを教えて！
+多かった方を次回深掘りします。`},
+  {id:'thanks',label:'感謝 / フォロワー記念',body:`【感謝】フォロワー〇〇人突破！
+
+いつも見てくれてありがとう。
+ここまで続けられたのは
+みんなのおかげです。
+
+これからも〇〇について
+発信していくので
+フォローして待っててね！`},
+];
+const starters=[
+  `はじめまして！\n東京でカフェをやっている田中です。\n\n「家でもカフェみたいな癒しが欲しい」\nそんなあなたのために\nおうちカフェのコツを発信しています。\n\n過去の私はコーヒーが苦手でした。\nでも淹れ方を変えたら毎日が楽しみに。\n\n同じ悩みの方はフォローして一緒に楽しみましょう！\n\n保存して後で見返してね。`,
+  `【知らないと損】美味しいコーヒーを淹れる3つのコツ\n\n1. お湯は90度（沸騰させない）\n2. 蒸らしは30秒\n3. ゆっくり「の」の字で注ぐ\n\nこの3つで味が激変します。\n保存して明日試してみてね。\nコメントで感想教えて！`,
+  `【半年でこう変わった】\n\nBefore：1日3杯も飲んでたのに美味しくない\nAfter：1杯で大満足、毎朝が楽しみに\n\nやったことはたった1つ。\n「豆をスーパーから専門店に変えただけ」\n\n同じ悩みの人はフォローして待ってて。`
+];
+const tagDict={
+  "カフェ":{big:["カフェ","カフェ巡り","カフェ好きな人と繋がりたい"],mid:["東京カフェ","おしゃれカフェ","カフェスタグラム"],small:["渋谷カフェ","新宿カフェ","表参道カフェ","カフェ活"]},
+  "美容室":{big:["美容室","ヘアスタイル","美容師"],mid:["髪型","ヘアカラー","韓国ヘア"],small:["表参道美容室","ショートヘア","透明感カラー"]},
+  "不動産":{big:["不動産","マイホーム","住宅"],mid:["不動産投資","マンション購入","家探し"],small:["中古マンション","リノベーション","住宅ローン"]},
+  "塾":{big:["受験","勉強垢","塾"],mid:["大学受験","高校受験","勉強法"],small:["中学受験2027","共通テスト対策","勉強垢さんと繋がりたい"]},
+  "ハンドメイド":{big:["ハンドメイド","ハンドメイド好きさんと繋がりたい"],mid:["アクセサリー","ハンドメイド作品"],small:["レジン","ビーズアクセサリー","ハンドメイド販売"]},
+  "飲食":{big:["グルメ","ランチ","ディナー"],mid:["東京グルメ","居酒屋","ラーメン"],small:["渋谷グルメ","新宿ランチ","食べスタグラム"]},
+  "美容":{big:["美容","コスメ","メイク"],mid:["スキンケア","美容好きな人と繋がりたい"],small:["プチプラコスメ","イエベ","ブルベ"]},
+  "フィットネス":{big:["筋トレ","ダイエット","フィットネス"],mid:["ボディメイク","トレーニング"],small:["家トレ","宅トレ","筋トレ女子"]},
+  "子育て":{big:["子育て","ママ","育児"],mid:["子育てママ","ワンオペ育児"],small:["0歳児ママ","保育園","離乳食"]},
+  "default":{big:["ライフスタイル","おしゃれ","フォロー歓迎"],mid:["暮らしを楽しむ","日常","おすすめ"],small:["今日のコーデ","自分磨き","保存推奨"]}
+};
+const glossData=[
+  {w:"リーチ",d:"投稿を見た人数。1000リーチ=1000人に表示された。"},
+  {w:"インプレッション",d:"表示回数。同じ人が2回見たら2カウント。"},
+  {w:"ER / エンゲージ率",d:"見た人の何%が反応したか。 (いいね+コメント+保存+シェア)÷リーチ×100。5%以上で優秀。"},
+  {w:"保存",d:"IGで最重要。「後で見返したい」と思われた数。保存が多いと大拡散。"},
+  {w:"ハッシュタグ",d:"検索キーワード。#東京カフェ のように付ける。"},
+  {w:"シャドウバン",d:"同じタグ連投などで検索に表示されなくなる罰。3パターン回せば回避。"},
+  {w:"CTA",d:"Call To Action。『保存してね』『コメントで教えて』の一言。"},
+  {w:"インサイト",d:"投稿の成績が見られる分析画面。ビジネスアカウントで使える。"},
+  {w:"リール",d:"縦動画。IGで最も拡散しやすい形式。9:16、音声が重要。"},
+  {w:"カルーセル",d:"画像を横スワイプで複数枚見せる投稿。保存率が高い。"},
+  {w:"ゴールデンタイム",d:"みんながSNSを見る時間。平日12時/19-21時など。"},
+  {w:"ビジネスアカウント",d:"無料で切り替えられるプロ用アカウント。インサイトが見られる。"},
+  {w:"ストーリーズ",d:"24時間で消える縦動画。日常や裏側を気軽に。毎日1-3件が目安。"},
+  {w:"ハイライト",d:"ストーリーズをプロフィールに固定。『メニュー』『お客様の声』など。"},
+  {w:"プロフィール9枚",d:"初訪問の人が最初に見る9枚。世界観を統一するとフォロー率2倍。"},
+  {w:"発見タブ",d:"知らない人におすすめ表示される場所。保存が多いと載りやすい。"},
+  {w:"アルゴリズム",d:"AIが『この投稿を誰に広めるか』を決める仕組み。保存・滞在時間が最重要。"},
+  {w:"エンゲージメント",d:"いいね・コメント・保存・シェアなどの反応の総称。"},
+  {w:"UGC",d:"お客様が投稿してくれる口コミ。最も信頼される。"},
+  {w:"KPI",d:"目標の数字。例：週3投稿 / ER5% / 月10件問い合わせ。"},
+];
+const faqData=[
+  {q:"InstagramとFacebook、どっちを頑張ればいい？",a:"両方同時にやるのが正解。Instagramで「見つけてもらい」、Facebookで「信頼してもらう」。このツールなら1回書いて両方に最適化して投稿できます。最初の1ヶ月はInstagramメイン、慣れたらFacebookも本格運用がおすすめ。"},
+  {q:"毎日投稿しないとダメ？",a:"いいえ。週3回で十分です。毎日投稿はネタ切れで質が落ち、むしろ逆効果。月・水・金 19時のように曜日と時間を固定すると、フォロワーもAIも覚えてくれます。"},
+  {q:"フォロワーが少なくても意味ある？",a:"あります。フォロワー100人でも、1投稿が保存されれば発見タブで数千人に広がります。大事なのは人数より「保存・コメント」。質の高い投稿1本がフォロワー100人より価値があります。"},
+  {q:"ハッシュタグは何個つける？",a:"Instagramは15-25個、Facebookは3個まで。初心者は「地域名+業種」を必ず入れてください。例：#渋谷カフェ #表参道美容室。同じタグを毎回使わず3パターン回すのがコツ。"},
+  {q:"ビジネスアカウントにしないとダメ？",a:"しなくても投稿はできますが、ビジネスアカウント（無料）にすると「インサイト」という分析画面が見られ、どの投稿が伸びたか分かります。設定→アカウント→プロアカウントに切り替える、で30秒で完了します。"},
+  {q:"写真が上手く撮れない…",a:"大丈夫。スマホでOK。コツは「自然光で撮る」「縦長で撮る」「余計なものを入れない」の3つ。最初は1080×1350の縦長で撮ればプロっぽく見えます。"},
+  {q:"何を投稿すればいいかわからない…",a:"最初はこの3本だけでOK：①自己紹介 ②ノウハウ3選 ③お客様の声。このツールのテンプレート12種とアイデア生成でネタ切れを防げます。季節ネタカレンダーも活用を。"},
+  {q:"いいねが少なくて落ち込む…",a:"いいねより「保存」と「コメント」を見てください。いいね10でも保存20なら大成功。保存は『また見たい』という最高の褒め言葉。ER5%以上なら十分優秀です。"},
+  {q:"フォロワーを買ってもいい？",a:"絶対NG。AIにバレてリーチが激減し、広告も出せなくなります。100人の本当のファンが1万人の偽フォロワーより価値があります。"},
+  {q:"炎上しないか心配…",a:"他人の写真無断使用、誇大なBefore/After、ステマ（#PRなしの広告）を避ければ大丈夫。迷ったらガイドの『法律・注意』を確認を。"},
+  {q:"お金はかかる？",a:"基本無料。ビジネスアカウントも投稿も無料。このツールも無料。広告を出す場合のみ有料ですが、最初は広告なしで週3投稿で十分伸びます。"},
+  {q:"どれくらいで成果が出る？",a:"週3回を90日続けると必ず変わります。1ヶ月目でコツを掴み、2ヶ月目で保存が増え、3ヶ月目で問い合わせが来るのが王道。ロードマップ通りに進めてみてください。"},
+];
+const ngokData=[
+  {ng:"今日のランチ！美味しかった #ランチ",ok:"【500円で幸せに】渋谷で見つけた穴場ランチ3選\n1.〇〇 2.〇〇 3.〇〇\n保存して週末行ってみて！",why:"NGは日記。OKは「誰かの役に立つ情報」＋保存CTA。"},
+  {ng:"画像に文字をパンパンに詰める",ok:"画像は写真1枚＋文字は4語まで。説明はキャプションに。",why:"文字が多いとFBは拡散されず、IGも読まれない。"},
+  {ng:"ハッシュタグ30個を毎回コピペ",ok:"3パターン用意してローテーション。例：Aセット/Bセット/Cセット",why:"同じタグ連投はシャドウバンの原因。"},
+  {ng:"宣伝だけ『予約受付中！』",ok:"【9割が知らない】予約が取れない理由3選 → 最後に『詳細はプロフィールへ』",why:"宣伝だけはスルー。価値提供→CTAが鉄則。"},
+  {ng:"長文を改行なしで投稿",ok:"2行ごとに空行を。絵文字は1-3個。1行目は12-40字のフックに。",why:"改行なしは離脱。スマホで読みやすさが最重要。"},
+  {ng:"夜中2時に投稿",ok:"19時に予約投稿。最初の1時間で返信するとAIが拡散してくれる。",why:"ゴールデンタイム以外は誰にも見られない。"},
+];
+const steps=[
+  {t:"ステップ1：誰に向けて書く？",d:"ターゲットを1人に絞ろう。例：『渋谷でカフェを探している20代女性』『髪型に悩む30代ママ』。1人に刺されば100人に刺さる。",ph:"例：20代、渋谷でカフェを探している女性",act:"ターゲットを1行で書いてみよう"},
+  {t:"ステップ2：何を伝える？",d:"その人が「知りたい」「悩んでいる」ことを1つだけ選ぶ。欲張って3つ書くと誰にも刺さらない。",ph:"例：安くておしゃれなカフェの見つけ方",act:"伝えたいことを1つ書く"},
+  {t:"ステップ3：テンプレを選ぶ",d:"初心者は『ノウハウ/3選』か『ビフォーアフター』が最も簡単で保存されやすい。下のボタンでセットしよう。",act:"コンポーザーでテンプレを選択"},
+  {t:"ステップ4：写真を1枚用意",d:"スマホでOK。自然光・縦長・余計なものを入れない。自信がなければフリー素材でも最初はOK。",act:"画像をドラッグ&ドロップ"},
+  {t:"ステップ5：投稿時間を決める",d:"初心者は『明日19時』でOK。カレンダーで19時をクリック→保存。最初の1時間でコメント返信を忘れずに！",act:"カレンダーで19時をクリック"},
+];
+
+function init(){
+  document.body.classList.toggle('novice', isNovice);
+  $('#modeToggle').classList.toggle('on', isNovice);
+  $('#modeIcon').textContent = isNovice ? '🌱' : '⚡';
+  $$('#nav button').forEach(b=>b.addEventListener('click',()=>{
+    $$('#nav button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const t=b.dataset.tab;
+    $$('.tab').forEach(s=>s.classList.remove('active'));
+    $('#tab-'+t).classList.add('active');
+  }));
+  // templates
+  const sel=$('#tpl'); tplData.forEach(t=>{const o=document.createElement('option');o.value=t.id;o.textContent=t.label;sel.appendChild(o);});
+  sel.addEventListener('change',()=>{const v=tplData.find(x=>x.id===sel.value); if(v){$('#caption').value=v.body; onCaption();}});
+  renderHeat(); renderHookLib(); renderGloss(); renderFaq(); renderNgOk(); renderIndustryTags(); renderStepper(); renderBeginnerChecks(); renderOpChecks();
+  renderRoadmap(); renderProfChecks(); renderSeasonal(); renderCases(); renderTroubles();
+  if(state.caption) $('#caption').value=state.caption;
+  if(state.tags) $('#tags').value=state.tags;
+  if(state.cta) $('#cta').value=state.cta;
+  if(state.tone) $('#tone').value=state.tone;
+  $('#caption').addEventListener('input', onCaption);
+  $('#tags').addEventListener('input', onCaption);
+  $('#cta').addEventListener('input', onCaption);
+  $('#imgInput').addEventListener('change', onImg);
+  $('#ratio').addEventListener('change', onImgRatio);
+  document.addEventListener('keydown', onKeys);
+  const dz=$('#prevImgIG');
+  dz.addEventListener('dragover',e=>{e.preventDefault();dz.style.outline='2px dashed #e1306c'});
+  dz.addEventListener('dragleave',()=>dz.style.outline='none');
+  dz.addEventListener('drop',e=>{e.preventDefault();dz.style.outline='none'; const f=e.dataTransfer.files[0]; if(f) loadImg(f);});
+  const now=new Date(); now.setMinutes(0,0,0); now.setHours(19); if(now < new Date()) now.setDate(now.getDate()+1);
+  $('#schedAt').value = toLocalInput(now);
+  renderQueue(); renderMetrics(); onCaption(); updateKPI();
+  if(!state.onboardDone) setTimeout(()=>$('#onboard').classList.add('show'),600);
+}
+function toggleMode(){ isNovice=!isNovice; state.isNovice=isNovice; persistLS(); document.body.classList.toggle('novice', isNovice); $('#modeToggle').classList.toggle('on', isNovice); $('#modeIcon').textContent=isNovice?'🌱':'⚡'; toast(isNovice?'初心者モードON：説明を表示':'上級モード：シンプル表示'); }
+function switchTab(t){ $$('#nav button').forEach(x=>x.classList.remove('active')); $$('#nav button').find(b=>b.dataset.tab===t)?.classList.add('active'); $$('.tab').forEach(s=>s.classList.remove('active')); $('#tab-'+t).classList.add('active'); }
+function openOnboard(){ $('#onboard').classList.add('show'); }
+function closeOnboard(goGuide){
+  $('#onboard').classList.remove('show');
+  if($('#noShow').checked){ state.onboardDone=true; persistLS(); }
+  if(goGuide) switchTab('guide'); else switchTab('composer');
+}
+function persistLS(){ localStorage.setItem(LS_KEY, JSON.stringify({...state, caption:$('#caption').value, tags:$('#tags').value, cta:$('#cta').value, tone:$('#tone')?.value, metrics, queue})); }
+
+function renderGloss(){ $('#gloss').innerHTML=glossData.map(g=>`<div><strong>${g.w}</strong><p>${g.d}</p></div>`).join(''); }
+function renderFaq(){ $('#faq').innerHTML=faqData.map(f=>`<details><summary>${f.q}</summary><div class="a-body">${f.a}</div></details>`).join(''); }
+function renderNgOk(){ $('#ngok').innerHTML=ngokData.map(x=>`<div style="border:1px solid var(--line);border-radius:12px;overflow:hidden"><div style="display:grid;grid-template-columns:1fr 1fr;gap:0"><div style="padding:10px;background:rgba(225,48,108,.12)"><div class="small" style="color:var(--accent);font-weight:800">✕ NG</div><div class="small">${x.ng}</div></div><div style="padding:10px;background:rgba(0,208,132,.12)"><div class="small" style="color:var(--ok);font-weight:800">◎ OK</div><div class="small">${x.ok}</div></div></div><div style="padding:8px 10px;background:var(--card2);font-size:12px;color:var(--muted)">💡 ${x.why}</div></div>`).join(''); }
+function renderIndustryTags(){
+  const data=[
+    {k:"カフェ",tags:["東京カフェ","カフェ巡り","おしゃれカフェ","渋谷カフェ","カフェ活","カフェスタグラム"]},
+    {k:"美容室",tags:["美容室","ヘアスタイル","韓国ヘア","ショートヘア","表参道美容室","透明感カラー"]},
+    {k:"不動産",tags:["不動産","マイホーム","中古マンション","リノベーション","家探し","不動産投資"]},
+    {k:"塾・教育",tags:["受験","勉強垢","大学受験","勉強法","塾","中学受験"]},
+    {k:"飲食・グルメ",tags:["東京グルメ","ランチ","居酒屋","渋谷グルメ","食べスタグラム","グルメ好きな人と繋がりたい"]},
+    {k:"ハンドメイド",tags:["ハンドメイド","ハンドメイド販売","レジン","ビーズアクセサリー","ハンドメイド好きさんと繋がりたい"]},
+    {k:"フィットネス",tags:["筋トレ","ダイエット","ボディメイク","宅トレ","筋トレ女子","フィットネス"]},
+    {k:"子育て",tags:["子育て","育児","ママ","子育てママ","0歳児ママ","ワンオペ育児"]},
+  ];
+  $('#industryTags').innerHTML=data.map(d=>`<div style="padding:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px"><div style="font-weight:800;font-size:13px">${d.k}</div><div class="row" style="margin-top:6px">${d.tags.map(t=>`<button class="pill" onclick="navigator.clipboard.writeText('#'+'${t}');toast('コピーしました: #${t}')">#${t}</button>`).join('')}</div></div>`).join('');
+}
+function renderStepper(){
+  $('#stepper').innerHTML=steps.map((_,i)=>`<div class="${i<=step?'on':''}"></div>`).join('');
+  $('#stepBadge').textContent=(step+1)+' / '+steps.length;
+  const s=steps[step];
+  $('#stepBody').innerHTML=`<div style="font-weight:800">${s.t}</div><div class="small">${s.d}</div><div style="margin-top:8px;padding:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;font-size:13px">👉 ${s.act}</div>`;
+}
+function nextStep(){
+  if(step < steps.length-1){ step++; renderStepper(); }
+  else { toast('完了！コンポーザーに例文をセットしました'); $('#caption').value=starters[1]; onCaption(); switchTab('composer'); }
+}
+function prevStep(){ if(step>0){ step--; renderStepper(); } }
+
+const roadmapData=[
+  {d:"0-7日：基盤作り",t:"プロフィール完成 + 初投稿3本",c:"アイコン、プロフィール文、ハイライト、最初の9枚を整える。自己紹介・ノウハウ・お客様の声を投稿。"},
+  {d:"8-30日：習慣化",t:"週3投稿を30日続ける",c:"月水金19時固定。毎回スコア80点以上で投稿。コメント返信で初速UP。"},
+  {d:"31-60日：分析と改善",t:"ERを見て勝ち筋を発見",c:"保存率1%以上の型を3つ見つけ、横展開。リールに初挑戦。"},
+  {d:"61-90日：拡大",t:"発見タブとシェアを狙う",c:"バズった型をリメイク投稿。ストーリーズ毎日 + ハイライト整理でフォロー率UP。"},
+];
+const profData=[
+  "アイコンは顔写真（明るい自然光・笑顔・背景シンプル）",
+  "名前欄に『何者か + 地域』を書いた（例：渋谷カフェ|田中）",
+  "プロフィール文1行目に『誰の』どんな悩みを解決するか",
+  "プロフィール文に実績・権威性（例：フォロワー1万人、10年目）",
+  "プロフィール文にCTA（例：▼詳細はリンクへ）",
+  "リンクを1つに絞った（Lit.linkやプロフィールリンク）",
+  "ハイライトを3-5個作成（メニュー/お客様の声/よくある質問）",
+  "ハイライトのカバー画像を統一",
+  "直近9枚の色味・世界観を統一",
+  "ピン留めを3件設定（自己紹介/人気投稿/サービス案内）",
+  "ビジネスアカウントに切り替え済み",
+  "カテゴリを正しく設定（例：カフェ、美容室）",
+  "連絡先（メール/電話/住所）を登録",
+  "ストーリーズを毎日1件以上",
+  "プロフィールを友人に見せて3秒で伝わるか確認した",
+];
+const seasonalData=[
+  {m:"1月",e:"新年・受験",t:"目標宣言、受験応援、寒さ対策"},
+  {m:"2月",e:"節分・バレンタイン",t:"恵方巻、チョコ、確定申告"},
+  {m:"3月",e:"卒業・春",t:"卒業、新生活準備、花粉対策"},
+  {m:"4月",e:"入学・新生活",t:"新生活、春コーデ、GW準備"},
+  {m:"5月",e:"GW・母の日",t:"お出かけ、母の日ギフト、五月病"},
+  {m:"6月",e:"梅雨・父の日",t:"梅雨対策、父の日、ジューンブライド"},
+  {m:"7月",e:"七夕・夏休み",t:"夏休み、暑さ対策、お中元"},
+  {m:"8月",e:"お盆・夏祭り",t:"帰省、夏祭り、自由研究"},
+  {m:"9月",e:"防災・秋",t:"防災、秋ファッション、敬老の日"},
+  {m:"10月",e:"ハロウィン",t:"ハロウィン、衣替え、秋の味覚"},
+  {m:"11月",e:"紅葉・七五三",t:"紅葉、七五三、ブラックフライデー"},
+  {m:"12月",e:"クリスマス・年末",t:"クリスマス、大掃除、年越し"},
+];
+const caseData=[
+  {t:"カフェ：3ヶ月でフォロワー2800人、来店2倍",b:"毎週『保存版カフェ3選』カルーセルを投稿。保存率2.1%で発見タブに乗り、地域タグ #渋谷カフェ で上位表示。",p:"真似ポイント：地域タグ + カルーセル + 保存CTA"},
+  {t:"美容室：1投稿で予約12件",b:"ビフォーアフター + 『9割が知らない乾かし方』をリールで投稿。シェアが多くFBでも拡散。",p:"真似ポイント：ビフォーアフター画像 + 意外性フック"},
+  {t:"塾：問い合わせ月3件→月22件",b:"『受験で失敗する人の共通点』を毎週投稿。コメントで『資料』と書かせDMで資料配布→面談へ。",p:"真似ポイント：コメントCTA → DM → 成約の導線"},
+];
+const troubleData=[
+  {q:"投稿が全然表示されない（シャドウバン？）",a:"同じハッシュタグを毎回コピペしていませんか？3パターン回す、禁止タグ（#follow4follow等）を外す、1日1-2件に減らすで回復します。1週間様子見を。"},
+  {q:"いいねはあるのにフォローされない",a:"プロフィール9枚がバラバラかも。色味とテーマを統一、ピン留め3件、ハイライト整理でフォロー率は2倍になります。プロフィール15点チェックを。"},
+  {q:"写真が暗い・ブレる",a:"窓際の自然光で、スマホの明るさを上げて撮る。夜は諦めて昼に撮りだめを。無料アプリ『Snapseed』で明るさ+20だけで激変。"},
+  {q:"何を書けばいいか毎日悩む",a:"日曜に3本を一括作成（バッチ術）。テンプレートとアイデア生成、季節カレンダーを使えば30分で1週間分が完成。"},
+  {q:"Facebookで全然反応がない",a:"FBはリンクと共感コメントが鍵。文章を40-80字に短くし、最後に『あなたはどう思う？コメントで教えて』を。ハッシュタグは3個まで。"},
+  {q:"時間がなくて続かない",a:"毎日投稿は不要。週3回でOK。ストーリーズは3秒動画でもOK。完璧より継続。30日プラン生成で自動化を。"},
+];
+const beginnerCheckData=[
+  "プロフィールの写真を設定した（顔写真が最もフォローされる）",
+  "プロフィール文に「誰の何を解決するか」を書いた",
+  "ビジネスアカウントに切り替えた（無料・30秒）",
+  "最初の投稿を1本した（自己紹介）",
+  "ハッシュタグを15個つけた",
+  "ゴールデンタイム（19時）に投稿した",
+  "投稿後30分でコメント返信した",
+  "インサイト（分析）を見た",
+];
+function renderBeginnerChecks(){
+  const saved = state.beginnerChecks||[];
+  $('#beginnerChecks').innerHTML=beginnerCheckData.map((t,i)=>`<li><input type="checkbox" ${saved[i]?'checked':''} onchange="toggleBeginnerCheck(${i},this.checked)"> ${t}</li>`).join('');
+  updateBeginnerProgress();
+}
+function toggleBeginnerCheck(i,checked){
+  state.beginnerChecks = state.beginnerChecks||[];
+  state.beginnerChecks[i]=checked; persistLS(); updateBeginnerProgress();
+}
+function updateBeginnerProgress(){
+  const arr=state.beginnerChecks||[];
+  const c=arr.filter(Boolean).length;
+  $('#checkProgress').textContent=c+'/8';
+  $('#checkBar').style.width=(c/8*100)+'%';
+}
+function renderOpChecks(){
+  const items=[
+    "投稿は週3-5回、同じ曜日・同じ時間に固定（AIが学習）",
+    "IG→FBは自動連携を使わず、本文を最適化して手動同時投稿",
+    "最初の30分でコメント返信 → 初速を上げる（初心者はこれだけで伸びる）",
+    "リール週1 + カルーセル週2が最も効率（保存と滞在時間）",
+    "プロフィール9枚を世界観で統一（新規のフォロー率2倍）",
+    "毎週日曜に分析→翌週の3本を一括作成（バッチ処理）",
+    "ストーリーズは毎日1-3件（フィードより気軽でOK）",
+    "月1回、過去のベスト投稿をリメイク投稿",
+  ];
+  $('#opChecks').innerHTML=items.map(t=>`<li><input type="checkbox"> ${t}</li>`).join('');
+}
+function renderRoadmap(){
+  const el=$('#roadmap'); if(!el) return;
+  el.innerHTML=roadmapData.map((r,i)=>`<div class="tl"><b>${i+1}</b><div><strong>${r.d} — ${r.t}</strong><div class="small">${r.c}</div></div></div>`).join('');
+}
+function renderProfChecks(){
+  const el=$('#profChecks'); if(!el) return;
+  const saved=state.profChecks||[];
+  el.innerHTML=profData.map((t,i)=>`<li><input type="checkbox" ${saved[i]?'checked':''} onchange="toggleProfCheck(${i},this.checked)"> ${t}</li>`).join('');
+  updateProfProgress();
+}
+function toggleProfCheck(i,checked){
+  state.profChecks=state.profChecks||[];
+  state.profChecks[i]=checked; persistLS(); updateProfProgress();
+}
+function updateProfProgress(){
+  const arr=state.profChecks||[]; const c=arr.filter(Boolean).length;
+  const p=$('#profProgress'), b=$('#profBar');
+  if(p) p.textContent=c+'/15';
+  if(b) b.style.width=(c/15*100)+'%';
+}
+function renderSeasonal(){
+  const el=$('#seasonGrid'); if(!el) return;
+  el.innerHTML=seasonalData.map(s=>`<button class="season" onclick="setSeasonal('${s.m}')"><strong>${s.m}</strong><div class="small">${s.e}</div><div class="small" style="font-size:11px">${s.t}</div></button>`).join('');
+}
+function setSeasonal(m){
+  const s=seasonalData.find(x=>x.m===m);
+  if(!s) return;
+  $('#caption').value=`【${s.m}といえば】${s.t}で差がつく3つのコツ\n\n1. 〇〇\n2. 〇〇\n3. 〇〇\n\n${s.e}の今だからこそ、保存して備えてね。\nコメントで感想教えて！`;
+  onCaption(); switchTab('composer'); toast(s.m+'のネタをセットしました');
+}
+function renderCases(){
+  const el=$('#caseStudies'); if(!el) return;
+  el.innerHTML=caseData.map(c=>`<div style="border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:12px"><div style="font-weight:800;font-size:13px">${c.t}</div><div class="small" style="margin-top:6px">${c.b}</div><div style="margin-top:8px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:12px">💡 ${c.p}</div></div>`).join('');
+}
+function renderTroubles(){
+  const el=$('#troubles'); if(!el) return;
+  el.innerHTML=troubleData.map(f=>`<details><summary>${f.q}</summary><div class="a-body">${f.a}</div></details>`).join('');
+}
+
+// --- existing functions expanded ---
+function toLocalInput(d){const pad=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`}
+function onCaption(){
+  const cap=$('#caption').value;
+  const tags=$('#tags').value.split(',').map(s=>s.trim()).filter(Boolean).map(s=>s.startsWith('#')?s:'#'+s.replace(/^#/,''));
+  const cta=$('#cta').value;
+  const text = cap + (tags.length?'\n\n'+tags.join(' '):'') + (cta?'\n\n'+cta:'');
+  const textFB = cap + (cta?'\n\n'+cta:'') + (tags.length?'\n\n'+tags.slice(0,3).join(' '):'');
+  $('#charInfo').textContent = cap.length+' 文字';
+  $('#igLen').textContent = text.length+' / 2200';
+  $('#fbLen').textContent = textFB.length;
+  $('#igLenMsg').textContent = text.length>2200?'⚠️ 上限超過': text.length<120?`最適まであと${120-text.length}文字`:'◎ 最適な長さ';
+  $('#prevBodyIG').innerHTML = linkify(text);
+  $('#prevBodyFB').innerHTML = linkify(textFB);
+  scoreCaption(cap, tags, cta);
+  persist();
+  updateChecklist(cap, tags, cta);
+}
+function linkify(t){return t.replace(/#([^\s#]+)/g,'<span class="hashtag">#$1</span>').replace(/(https?:\/\/\S+)/g,'<span style="color:#4da3ff">$1</span>')}
+function scoreCaption(cap, tags, cta){
+  let s=0, details=[], advice=[];
+  if(cap.split('\n')[0] && cap.split('\n')[0].length>=12 && cap.split('\n')[0].length<=40){s+=20;details.push('フック◎')} else {details.push('1行目を12-40文字に'); advice.push('1行目は「【保存版】」「質問です。」など短くインパクトを');}
+  if(cap.includes('\n\n')){s+=15}else {details.push('改行で読みやすく'); advice.push('文章の塊は読まれない。2-3行ごとに空行を');}
+  if(/[\u{1F300}-\u{1FAFF}]/u.test(cap)){s+=10}else {details.push('絵文字を1-3個'); advice.push('文頭に✨や⚠️を1つ付けると目に止まる');}
+  if(/保存|コメント|フォロー|DM|シェア|リンク/.test(cap+cta)){s+=20}else {details.push('CTAを明記'); advice.push('最後に「保存してね」「コメントで教えて」を必ず入れる');}
+  if(cap.length>=100 && cap.length<=180){s+=15}else {details.push('本文100-180字が保存率UP'); advice.push(cap.length<100?'もう少し価値を足そう（例：3つのコツを追記）':'少し削って読みやすくしよう');}
+  if(tags.length>=5 && tags.length<=15){s+=10}else if(tags.length>0) s+=5;
+  if(tags.length<=30) s+=10; else s-=10;
+  s=Math.max(0,Math.min(100,s));
+  $('#scoreNum').textContent=s;
+  $('#scoreCircle').style.setProperty('--p',s+'%');
+  $('#scoreCircle').style.background=`conic-gradient(${s>=80?'var(--ok)':s>=60?'var(--warn)':'var(--accent)'} ${s}%,#2a2a40 0)`;
+  $('#scoreLabel').textContent = s>=80?'最高効率！そのまま投稿OK':s>=60?'惜しい！あと一工夫':'改善でリーチ2倍狙える';
+  $('#scoreDetail').textContent = details.join(' / ');
+  const adv=$('#scoreAdvice');
+  if(adv) adv.textContent = advice[0]||'';
+  $('#kpiEff').textContent = s+'点';
+}
+function updateChecklist(cap, tags, cta){
+  const items=[
+    `IGはハッシュタグ ${tags.length}件 ${tags.length>30?'⚠️30件以内に':tags.length>=5?'◎':''} / FBは3-5件に自動カット済み`,
+    cap.split('\n')[0]?.length?`1行目: 「${cap.split('\n')[0].slice(0,22)}」${cap.split('\n')[0].length>40?'— 長すぎ':'— OK'}`:'1行目をフックに',
+    cta?`CTAあり: ${cta.slice(0,24)}`:'CTA未設定 — 保存/コメントを促す一文を追加',
+    `画像比率: ${$('#ratio').selectedOptions[0].textContent} — FBとIGで切れ方を確認`,
+    `投稿時間: ${isGolden(new Date($('#schedAt').value))?'◎ ゴールデンタイム':'通常 — 19時 or 12時がおすすめ'}`,
+  ];
+  $('#checklist').innerHTML = items.map(t=>`<li><input type="checkbox" disabled> ${t}</li>`).join('');
+}
+function persist(){
+  const data={...state, caption:$('#caption').value, tags:$('#tags').value, cta:$('#cta').value, tone:$('#tone').value, metrics, queue, isNovice};
+  localStorage.setItem(LS_KEY, JSON.stringify(data));
+  $('#saveState').textContent='自動保存 ✓';
+  updateKPI();
+}
+let imgData='';
+function onImg(e){ const f=e.target.files[0]; if(f) loadImg(f); }
+function loadImg(f){
+  if(f.size>4*1024*1024) toast('画像が大きすぎます（4MB以下推奨）');
+  const r=new FileReader(); r.onload=()=>{
+    imgData=r.result;
+    $('#prevImgIG').innerHTML=`<img src="${imgData}">`;
+    $('#prevImgFB').innerHTML=`<img src="${imgData}">`;
+    onImgRatio();
+  }; r.readAsDataURL(f);
+}
+function onImgRatio(){
+  const v=parseFloat($('#ratio').value);
+  const ig=$('#prevImgIG'), fb=$('#prevImgFB');
+  if(String(v)==='0.8'){ ig.style.aspectRatio='1 / 1'; ig.innerHTML= imgData?`<div style="position:relative;width:100%;height:100%"><img src="${imgData}" style="width:100%;height:100%;object-fit:cover"><div style="position:absolute;inset:10% 0;border:2px dashed rgba(255,255,255,.7);border-radius:12px;display:grid;place-items:center;color:white;font-size:11px;background:rgba(0,0,0,.2)">4:5セーフエリア（上下10%が切れる）</div></div>`:'<span>セーフエリア確認</span>'; fb.style.aspectRatio='1.91 / 1';}
+  else { ig.style.aspectRatio = v===1.91?'1.91 / 1': v===1?'1 / 1':'4 / 5'; }
+  if(imgData && String(v)!=='0.8'){ ig.innerHTML=`<img src="${imgData}">`; fb.innerHTML=`<img src="${imgData}">`; }
+}
+async function copyFor(which){
+  const cap=$('#caption').value;
+  const tags=$('#tags').value.split(',').map(s=>s.trim()).filter(Boolean).map(s=>s.startsWith('#')?'#'+s.replace(/^#/,''):'#'+s);
+  const cta=$('#cta').value;
+  let text='';
+  if(which==='ig') text = cap + (tags.length?'\n\n'+tags.join(' '):'') + (cta?'\n\n'+cta:'');
+  else text = cap + (cta?'\n\n'+cta:'') + (tags.length?'\n\n'+tags.slice(0,3).join(' '):'');
+  await navigator.clipboard.writeText(text); toast(which==='ig'?'IG用をコピーしました':'FB用をコピーしました');
+}
+async function copyBoth(){
+  const cap=$('#caption').value, tags=$('#tags').value.split(',').map(s=>s.trim()).filter(Boolean).map(s=>'#'+s.replace(/^#/,'')), cta=$('#cta').value;
+  const ig = cap + (tags.length?'\n\n'+tags.join(' '):'') + (cta?'\n\n'+cta:'');
+  const fb = cap + (cta?'\n\n'+cta:'') + (tags.length?'\n\n'+tags.slice(0,3).join(' '):'');
+  await navigator.clipboard.writeText(`【IG】\n${ig}\n\n---\n【FB】\n${fb}`); toast('両媒体まとめてコピーしました');
+}
+function insertHook(){
+  const hooks=["【3秒でわかる】","【保存版】","【知らないと損】","質問です。","断言します。","9割が間違ってる","今日から変わる"];
+  const h=hooks[Math.floor(Math.random()*hooks.length)]+' ';
+  const el=$('#caption'); el.value=h+el.value; el.focus(); onCaption();
+}
+function insertCTA(){
+  const ctas=["保存して後で見返してね","コメントで『知りたい』と送ってね","フォローして続きも受け取って","シェアして必要な人に届けて","プロフィールのリンクから詳細へ"];
+  const c=ctas[Math.floor(Math.random()*ctas.length)];
+  $('#cta').value=c; onCaption();
+}
+function formatCaption(){
+  let v=$('#caption').value;
+  v=v.replace(/。/g,'。\n').replace(/\n{3,}/g,'\n\n').trim();
+  if(!/[\u{1F300}-\u{1FAFF}]/u.test(v)) v='✨ '+v;
+  $('#caption').value=v; onCaption(); toast('整形しました');
+}
+function autoEmoji(){
+  let v=$('#caption').value;
+  v=v.replace('1.', '1️⃣ ').replace('2.', '2️⃣ ').replace('3.', '3️⃣ ');
+  if(!v.startsWith('✨') && !v.startsWith('【')) v='✨ '+v;
+  v=v.replace('保存','💾 保存').replace('コメント','💬 コメント');
+  $('#caption').value=v; onCaption(); toast('絵文字を付けました');
+}
+function optimizeCaption(){
+  let v=$('#caption').value;
+  if(v.length<80) v+=`\n\n実はこの方法、今日から誰でもできます。\n保存して1つずつ試してみてね。`;
+  if(!/保存|コメント|フォロー/.test(v)) v+=`\n\n保存して後で見返して → コメントで感想教えて！`;
+  v=v.replace(/(.{30,50}?)(\s|$)/g,'$1\n').replace(/\n{3,}/g,'\n\n');
+  $('#caption').value=v.trim(); onCaption(); toast('自動改善しました');
+}
+function loadStarter(i){ $('#caption').value=starters[i]; onCaption(); toast('例文をセットしました。〇〇を自分の言葉に書き換えてね'); }
+
+function genTags(){
+  const kw=$('#kw').value.trim()||'default';
+  const dict = tagDict[kw] || tagDict['default'];
+  let d=dict;
+  for(const k of Object.keys(tagDict)){ if(kw.includes(k)) d=tagDict[k]; }
+  const mix=[...d.big.slice(0,3), ...d.mid.slice(0,4), ...d.small.slice(0,6)];
+  const box=$('#tagOut'); box.innerHTML='';
+  mix.forEach(t=>{
+    const b=document.createElement('button'); b.className='pill'; b.textContent='#'+t;
+    b.onclick=()=>{ if(tagsSel.has(t)){tagsSel.delete(t); b.classList.remove('active')} else { if(tagsSel.size>=30) return toast('30件までです'); tagsSel.add(t); b.classList.add('active')} updateTagCount(); };
+    if(tagsSel.has(t)) b.classList.add('active');
+    box.appendChild(b);
+  });
+  updateTagCount();
+  $('#tagCats').innerHTML=`<span class="badge">ビッグ ${d.big.length}</span><span class="badge">ミドル ${d.mid.length}</span><span class="badge">スモール ${d.small.length}</span><span class="small">クリックで選択。混ぜるのがコツ</span>`;
+}
+function updateTagCount(){ $('#tagCount').textContent = `${tagsSel.size} / 30`; }
+async function copyTags(){
+  const t=[...tagsSel].map(s=>'#'+s).join(' ');
+  if(!t) return toast('タグを選択してください');
+  await navigator.clipboard.writeText(t); toast('タグをコピーしました');
+}
+function applyTags(){
+  const t=[...tagsSel].join(', ');
+  $('#tags').value = t; onCaption(); toast('コンポーザーに適用しました'); switchTab('composer');
+}
+function auditTags(){
+  const v=$('#checkTags').value;
+  const tags=(v.match(/#[^\s#]+/g)||[]).map(s=>s.slice(1));
+  if(!tags.length) return $('#auditRes').textContent='タグが見つかりません';
+  let warns=[];
+  if(tags.length>30) warns.push('⚠️ 30件超え — 削減を');
+  if(new Set(tags).size!==tags.length) warns.push('⚠️ 重複あり');
+  const banned=['follow4follow','likeforlike'];
+  banned.forEach(b=>{ if(tags.map(x=>x.toLowerCase()).includes(b)) warns.push(`⚠️ 禁止気味: #${b}`)});
+  if(!warns.length) warns.push('◎ 問題なし。ビッグ/ミドル/スモールが混ざっていれば最高です');
+  $('#auditRes').innerHTML=warns.join('<br>');
+}
+function renderHeat(){
+  const days=['','月','火','水','木','金','土','日'];
+  const el=$('#heat'); el.innerHTML='';
+  days.forEach(d=>{const c=document.createElement('div');c.textContent=d;c.className='h';el.appendChild(c)});
+  for(let h=7;h<=23;h++){
+    const label=document.createElement('div'); label.textContent=h+':00'; label.className='h'; el.appendChild(label);
+    for(let d=0;d<7;d++){
+      const c=document.createElement('div'); c.className='c';
+      let lv=0;
+      if(d<5){ if(h===12||h===19||h===20||h===21) lv=3; else if(h===11||h===13||h===18||h===22) lv=2; else if(h>=8&&h<=23) lv=1; }
+      else { if(h===10||h===20||h===21) lv=3; else if(h===11||h===19||h===22) lv=2; else lv=1; }
+      c.classList.add('lv'+lv); c.textContent=lv===3?'◎':lv===2?'○':'';
+      c.title=`${['月','火','水','木','金','土','日'][d]} ${h}:00`;
+      c.onclick=()=>{ const dt=new Date(); const dayOffset=(d+1 - dt.getDay() +7)%7; dt.setDate(dt.getDate()+dayOffset); dt.setHours(h,0,0,0); $('#schedAt').value=toLocalInput(dt); toast(`${['月','火','水','木','金','土','日'][d]} ${h}:00 を選択`); };
+      el.appendChild(c);
+    }
+  }
+}
+function isGolden(d){
+  if(!(d instanceof Date) || isNaN(d)) return false;
+  const h=d.getHours(), day=d.getDay();
+  if(day>=1&&day<=5) return h===12||h===19||h===20||h===21;
+  return h===10||h===20||h===21;
+}
+function suggestTimes(){
+  const base=new Date($('#schedAt').value||Date.now());
+  const sugg=[];
+  for(let i=0;i<7;i++){
+    const d=new Date(base); d.setDate(d.getDate()+i); d.setHours(19,0,0,0); sugg.push(new Date(d));
+    const d2=new Date(base); d2.setDate(d2.getDate()+i); d2.setHours(12,0,0,0); sugg.push(new Date(d2));
+  }
+  const best=sugg.filter(isGolden).slice(0,3);
+  if(best.length) $('#schedAt').value=toLocalInput(best[0]);
+  toast('19時と12時を中心に提案しました');
+}
+function saveSchedule(){
+  const at=$('#schedAt').value;
+  if(!at) return toast('日時を入力してください');
+  const plat=$('#schedPlatform').value;
+  const status=$('#schedStatus').value;
+  const cap=$('#caption').value.slice(0,40)||'(無題)';
+  const items = plat==='both'?[{plat:'IG',at},{plat:'FB',at}] : plat==='stagger'?[{plat:'IG',at},{plat:'FB',at:new Date(new Date(at).getTime()+60*60*1000).toISOString().slice(0,16)}] : [{plat:plat.toUpperCase(),at}];
+  items.forEach(it=> queue.push({id:Date.now()+Math.random(),at:it.at,plat:it.plat, title:cap, status}));
+  queue.sort((a,b)=> new Date(a.at)-new Date(b.at));
+  persist(); renderQueue(); toast('カレンダーに追加しました');
+}
+function renderQueue(){
+  const tb=$('#queue'); tb.innerHTML='';
+  if(!queue.length) tb.innerHTML='<tr><td colspan="5" class="small">まだ予定がありません。左で日時を選んで保存してください。</td></tr>';
+  else queue.forEach(q=>{
+    const tr=document.createElement('tr');
+    const dt=new Date(q.at);
+    const golden=isGolden(dt)?' <span style="color:var(--ok)">◎</span>':'';
+    tr.innerHTML=`<td>${dt.toLocaleString('ja-JP')}${golden}</td><td><span class="badge" style="${q.plat==='FB'?'background:var(--fb);color:white;border-color:var(--fb)':''}">${q.plat}</span></td><td>${q.title}</td><td>${q.status}</td><td><button class="btn btn-ghost" style="padding:6px 8px" onclick="delQ('${q.id}')">削除</button></td>`;
+    tb.appendChild(tr);
+  });
+}
+function delQ(id){ queue=queue.filter(x=>String(x.id)!==String(id)); persist(); renderQueue(); updateKPI(); }
+function clearDone(){ queue=queue.filter(x=>x.status!=='投稿済み'); persist(); renderQueue(); updateKPI(); }
+function addToCalendar(){ saveSchedule(); switchTab('calendar'); }
+function gen30Plan(){
+  const base=new Date(); base.setHours(19,0,0,0);
+  const titles=["自己紹介","ノウハウ3選①","お客様の声","裏側/ルーティン","よくある間違い","比較投稿","Q&A","告知","ストーリー","ビフォーアフター"];
+  if(queue.length>5 && !confirm('既存の予定に追加します。よろしいですか？')) return;
+  for(let i=0;i<10;i++){
+    const d=new Date(base); d.setDate(d.getDate()+ i*3);
+    const wd=d.getDay(); if(wd===0) d.setDate(d.getDate()+1);
+    queue.push({id:Date.now()+Math.random()+i, at:toLocalInput(d), plat: i%2===0?'IG':'FB', title: titles[i%titles.length], status:'予定'});
+  }
+  queue.sort((a,b)=> new Date(a.at)-new Date(b.at));
+  persist(); renderQueue(); toast('30日プラン（10本）を生成しました。月・水・金19時で分散しています'); switchTab('calendar');
+}
+function addMetric(){
+  const plat=$('#aPlat').value, reach=Number($('#aReach').value||0), fol=Number($('#aFol').value||0), like=Number($('#aLike').value||0), com=Number($('#aCom').value||0), save=Number($('#aSave').value||0), share=Number($('#aShare').value||0), memo=$('#aMemo').value||'';
+  if(!reach) return toast('リーチを入力してください');
+  const er = ((like+com+save+share)/reach*100);
+  const saveRate = save/reach*100;
+  metrics.push({plat,reach,fol,like,com,save,share,memo,er,saveRate, at:new Date().toISOString()});
+  persist(); renderMetrics(); toast('追加しました');
+  $('#aLike').value=$('#aCom').value=$('#aSave').value=$('#aShare').value='';
+}
+function addExampleData(){
+  if(metrics.length>0 && !confirm('サンプルを追加しますか？')) return;
+  const samples=[
+    {plat:'IG',reach:4200,fol:1200,like:180,com:12,save:45,share:8,memo:'ノウハウ/3選 カルーセル'},
+    {plat:'IG',reach:3800,fol:1200,like:90,com:4,save:12,share:2,memo:'日常写真'},
+    {plat:'FB',reach:2500,fol:800,like:45,com:18,save:5,share:22,memo:'リンク投稿 Q&A'},
+    {plat:'IG',reach:5600,fol:1250,like:310,com:28,save:88,share:15,memo:'ビフォーアフター リール'},
+  ];
+  samples.forEach(s=>{
+    s.er=(s.like+s.com+s.save+s.share)/s.reach*100;
+    s.saveRate=s.save/s.reach*100;
+    s.at=new Date().toISOString();
+    metrics.push(s);
+  });
+  persist(); renderMetrics(); toast('サンプルを追加しました。下のチャートとレコメンドを確認してね');
+}
+function renderMetrics(){
+  const tb=$('#aRows'); tb.innerHTML='';
+  if(!metrics.length) tb.innerHTML='<tr><td colspan="5" class="small">まだデータがありません。「サンプルデータを試す」で体験できます。</td></tr>';
+  else metrics.slice().reverse().forEach((m,i)=>{
+    const idx=metrics.length-1-i;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${m.plat}</td><td style="font-weight:800;color:${m.er>=6?'var(--ok)':m.er>=3?'var(--warn)':'inherit'}">${m.er.toFixed(2)}%</td><td>${m.saveRate.toFixed(2)}%</td><td>${m.memo}</td><td><button class="btn btn-ghost" style="padding:6px 8px" onclick="delM(${idx})">削除</button></td>`;
+    tb.appendChild(tr);
+  });
+  drawChart();
+  const avg = metrics.length? metrics.reduce((s,x)=>s+x.er,0)/metrics.length : 0;
+  $('#kpiER').textContent = metrics.length? avg.toFixed(2)+'%':'—';
+  const reco=$('#reco');
+  if(metrics.length>=2){
+    const best=[...metrics].sort((a,b)=>b.er-a.er)[0];
+    const igAvg = metrics.filter(x=>x.plat==='IG').reduce((s,x)=>s+x.er,0)/(metrics.filter(x=>x.plat==='IG').length||1);
+    const fbAvg = metrics.filter(x=>x.plat==='FB').reduce((s,x)=>s+x.er,0)/(metrics.filter(x=>x.plat==='FB').length||1);
+    reco.innerHTML=`ベスト投稿: <strong>${best.memo||'メモなし'}</strong> ER ${best.er.toFixed(2)}%（${best.plat}）<br>平均 IG ${igAvg.toFixed(2)}% / FB ${fbAvg.toFixed(2)}%<br><br>勝ち筋: ${best.saveRate>1?'保存率が高い → カルーセル/ノウハウ系が刺さる':'コメント率を上げる → 質問型に切り替え'}<br>次回はベスト投稿の構成をテンプレ化して横展開しましょう。`;
+    $('#insight').textContent = `平均ER ${avg.toFixed(2)}% ｜ IGは保存、FBはシェアがアルゴリズムで最重要。`;
+  } else if(metrics.length===1){
+    $('#reco').textContent='あと1件追加すると勝ち筋を自動分析します。';
+  }
+  updateKPI();
+}
+function updateKPI(){
+  $('#kpiPosts').textContent = queue.filter(x=>x.status==='投稿済み').length;
+  const goldenRate = queue.length? Math.round(queue.filter(x=>isGolden(new Date(x.at))).length/queue.length*100):0;
+  $('#kpiBest').textContent = goldenRate+'%';
+}
+function delM(i){ metrics.splice(i,1); persist(); renderMetrics(); }
+function drawChart(){
+  const c=$('#chart'); const ctx=c.getContext('2d');
+  ctx.clearRect(0,0,c.width,c.height);
+  if(metrics.length<1){ ctx.fillStyle='#9a9ab5'; ctx.font='12px sans-serif'; ctx.fillText('データを追加すると推移が表示されます', 16, 110); return; }
+  const pad=24, w=c.width-pad*2, h=c.height-pad*2;
+  const max=Math.max(...metrics.map(m=>m.er), 6);
+  ctx.strokeStyle='#2a2a40'; ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){ const y=pad+h - h*i/4; ctx.beginPath(); ctx.moveTo(pad,y); ctx.lineTo(pad+w,y); ctx.stroke(); ctx.fillStyle='#9a9ab5'; ctx.fillText((max*i/4).toFixed(1)+'%', 2, y+3); }
+  ctx.strokeStyle='#e1306c'; ctx.lineWidth=2.5; ctx.beginPath();
+  metrics.forEach((m,i)=>{
+    const x=pad + w * (i/(Math.max(metrics.length-1,1)));
+    const y=pad + h - h*(m.er/max);
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  }); ctx.stroke();
+  metrics.forEach((m,i)=>{
+    const x=pad + w * (i/(Math.max(metrics.length-1,1)));
+    const y=pad + h - h*(m.er/max);
+    ctx.fillStyle=m.plat==='FB'?'#0866ff':'#e1306c'; ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2); ctx.fill();
+  });
+}
+function renderHookLib(){
+  const hooks=["【保存版】〇〇完全ガイド","3秒でわかる〇〇","9割が知らない〇〇","今日からできる〇〇","失敗する人の共通点","〇〇な人は要注意","プロが教える〇〇","質問です。〇〇どっち派？","断言します。〇〇は〇〇です","半年でこう変わった"];
+  const ctas=["保存して後で見返して","コメントで『〇〇』と送ってね","フォローして続きを受け取って","シェアして友達に教えて","いいねで応援して","DMで相談どうぞ","リンクから詳細へ","保存して明日試してね"];
+  $('#hooks').innerHTML=hooks.map(t=>`<button class="pill" onclick="ins('${t.replace(/'/g,"\\'")}')">${t}</button>`).join('');
+  $('#ctas').innerHTML=ctas.map(t=>`<button class="pill" onclick="insC('${t.replace(/'/g,"\\'")}')">${t}</button>`).join('');
+}
+function ins(t){ const el=$('#caption'); el.value=t+'\n\n'+el.value; onCaption(); switchTab('composer'); }
+function insC(t){ $('#cta').value=t; onCaption(); }
+function genIdeas(){
+  const kw=$('#ideaKw').value.trim()||'あなたのお仕事';
+  const ideas=[
+    `【保存版】${kw}で失敗する人の共通点3選`,
+    `${kw}の裏側：1日のルーティンを公開`,
+    `お客様からよく聞かれる質問 TOP3 に回答`,
+    `ビフォーアフター：${kw}でこう変わった`,
+    `${kw}のよくある間違いと正しい方法`,
+    `「${kw}って高い？」料金の内訳を正直に話します`,
+    `初心者向け：${kw}を始める前に知っておくべきこと`,
+    `${kw}の道具・愛用品を紹介`,
+    `【ランキング】${kw}で選ばれる人気TOP3`,
+    `【Q&A】${kw}の質問に答えます`,
+    `${kw}の神話崩壊：常識は嘘だった？`,
+    `【季節ネタ】今の時期の${kw}で気をつけること`,
+    `お客様の声：${kw}で喜ばれたエピソード`,
+    `【比較】${kw}のAとB、どっちが良い？`,
+    `スタッフ紹介：${kw}を支える人たち`,
+    `【密着】${kw}の1日に密着`,
+  ];
+  $('#ideaOut').innerHTML=ideas.map((t,i)=>`<div style="display:flex;gap:10px;align-items:center;padding:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px"><span class="badge">${i+1}</span><span style="flex:1;font-size:13px">${t}</span><button class="btn btn-ghost" style="padding:6px 10px" onclick="$('#caption').value='${t.replace(/'/g,"\\'")}\\n\\n〇〇について書く';onCaption();switchTab('composer')">使う</button></div>`).join('');
+}
+function onKeys(e){
+  if((e.ctrlKey||e.metaKey) && e.key==='Enter'){ e.preventDefault(); addToCalendar(); }
+  if((e.ctrlKey||e.metaKey) && e.shiftKey && e.key.toLowerCase()==='c'){ e.preventDefault(); copyFor('ig'); }
+}
+function toast(msg){
+  const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200);
+}
+function exportData(){
+  const data=JSON.parse(localStorage.getItem(LS_KEY)||'{}');
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='social-command-center.json'; a.click();
+  toast('エクスポートしました');
+}
+function importData(e){
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=()=>{
+    try{ const d=JSON.parse(r.result); localStorage.setItem(LS_KEY, JSON.stringify(d)); location.reload(); }catch{ toast('読み込み失敗'); }
+  }; r.readAsText(f);
+}
+init(); genTags();
+</script>
+</body>
+</html>
