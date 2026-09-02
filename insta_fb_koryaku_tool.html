@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SNS攻略ナビ 2026｜Instagram × Facebook 初心者オールインワンツール</title>
+<meta name="description" content="2026年最新のInstagram・Facebookアルゴリズムに対応。投稿作成・診断・スケジュールまで全部できる初心者向け無料ツール。">
+<style>
+:root{
+  --ig1:#feda75;--ig2:#fa7e1e;--ig3:#d62976;--ig4:#962fbf;--ig5:#4f5bd5;
+  --fb:#1877F2;--bg:#f6f7fb;--card:#ffffff;--ink:#1c2333;--muted:#65708a;
+  --ok:#16a34a;--warn:#f59e0b;--ng:#ef4444;--line:#e7eaf3;--radius:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1120px;margin:auto;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:900;font-size:20px;letter-spacing:.02em}
+.logo span{background:linear-gradient(45deg,var(--ig2),var(--ig3),var(--ig4),var(--fb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{font-size:12px;background:#111;color:#fff;border-radius:999px;padding:3px 10px}
+.sub{color:var(--muted);font-size:12px;width:100%}
+nav.tabs{max-width:1120px;margin:12px auto 0;padding:0 16px;display:flex;gap:8px;overflow-x:auto;position:sticky;top:63px;z-index:40;background:var(--bg);padding-bottom:8px}
+nav.tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font-size:14px;cursor:pointer;font-weight:700}
+nav.tabs button.active{background:#111;color:#fff;border-color:#111}
+main{max-width:1120px;margin:0 auto;padding:8px 16px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(20,30,60,.05)}
+h2{font-size:20px;margin:.2em 0 .6em}
+h3{font-size:16px;margin:1.2em 0 .5em}
+p.small,.small{font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}nav.tabs{top:96px}}
+.kpi{display:flex;gap:10px;flex-wrap:wrap}
+.kpi .box{flex:1;min-width:150px;background:linear-gradient(180deg,#fff,#fbfbff);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.kpi .num{font-size:24px;font-weight:900}
+.pill{display:inline-block;font-size:12px;border-radius:999px;padding:2px 10px;background:#eef2ff;font-weight:700}
+.pill.fb{background:#e7f0ff;color:#0b4fd1}.pill.ig{background:#fdf0f6;color:#b3125e}.pill.ok{background:#e8f8ee;color:#0f7a35}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:#f3f5fb}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff}
+textarea{min-height:110px;resize:vertical}
+label{font-size:13px;font-weight:700;display:block;margin:10px 0 5px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:11px 18px;font-weight:800;font-size:14px;cursor:pointer}
+.btn-primary{background:#111;color:#fff}
+.btn-ig{background:linear-gradient(45deg,#fa7e1e,#d62976,#962fbf);color:#fff}
+.btn-fb{background:var(--fb);color:#fff}
+.btn-ghost{background:#eef1f7;color:#111}
+.btn-sm{padding:7px 12px;font-size:13px;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.output{background:#0f172a;color:#e8edf7;border-radius:12px;padding:14px;font-size:14px;white-space:pre-wrap;margin-top:10px}
+.copy-ok{color:var(--ok);font-size:13px;font-weight:700}
+.check{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px}
+.score-bar{height:12px;background:#eef1f7;border-radius:999px;overflow:hidden}
+.score-bar>div{height:100%;background:linear-gradient(90deg,var(--ig2),var(--ig3),var(--fb));width:0;transition:.4s}
+.tag{display:inline-block;background:#f1f4fa;border-radius:8px;padding:3px 9px;margin:3px;font-size:13px;cursor:pointer;border:1px solid var(--line)}
+.tag:hover{background:#111;color:#fff}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{border:1px solid var(--line);border-radius:12px;padding:8px;min-height:130px;background:#fff;font-size:12px}
+.day h4{margin:0 0 6px;font-size:13px}
+.day input{font-size:12px;padding:6px}
+@media(max-width:820px){.calendar{grid-template-columns:1fr 1fr}.day{min-height:auto}}
+.section{display:none}.section.active{display:block}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff}
+summary{font-weight:800;cursor:pointer}
+.ng{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:14px}
+.okbox{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:14px}
+canvas{width:100%;height:220px;background:#fff;border:1px solid var(--line);border-radius:12px}
+footer{max-width:1120px;margin:auto;padding:20px 16px 40px;color:var(--muted);font-size:12px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;display:none;z-index:99}
+.howto{background:linear-gradient(135deg,#fff7ed,#fdf2f8,#eef2ff);border:1px dashed #c7cdea;border-radius:14px;padding:14px}
+ol.step{margin:8px 0;padding-left:20px}
+.ev{background:#f8fafc;border:1px solid var(--line);border-left:4px solid var(--fb);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13px}
+.ev.ig{border-left-color:var(--ig3)}
+.ev b.src{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-top:4px}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="top-inner">
+<div class="logo">📱 SNS攻略ナビ <span>2026</span></div>
+<div class="badge">Instagram × Facebook 対応</div>
+<div class="badge" style="background:linear-gradient(45deg,#fa7e1e,#d62976)">初心者OK・無料・登録不要</div>
+<div class="sub">2026年最新アルゴリズム（視聴維持・DMシェア・オリジナル優先・SEOキャプション）を内蔵。作る→出す→伸ばすをこの1枚で完結。データはブラウザ保存のみ・オフライン可。</div>
+</div>
+</header>
+
+<nav class="tabs" id="tabs">
+<button data-t="home" class="active">🏠 はじめに</button>
+<button data-t="ig">📸 IG攻略</button>
+<button data-t="fb">📘 FB攻略</button>
+<button data-t="maker">✍️ 投稿メーカー</button>
+<button data-t="tags">🏷️ タグ・フック</button>
+<button data-t="plan">🗓️ 週間計画</button>
+<button data-t="check">✅ チェック採点</button>
+<button data-t="diag">🩺 診断・記録</button>
+<button data-t="data">📊 根拠データ</button>
+<button data-t="lib">📚 テンプレ・用語</button>
+</nav>
+
+<main>
+<!-- HOME -->
+<section id="home" class="section active">
+<div class="card">
+<h2>🎯 まず5分で全体像をつかむ（初心者ロードマップ）</h2>
+<div class="kpi">
+<div class="box"><div class="num">3秒</div><div>フック命。離脱の8割は冒頭</div><span class="pill ig">IG・FB共通</span></div>
+<div class="box"><div class="num">30〜90秒</div><div>Reels最適尺。完走率が最重要</div><span class="pill ig">Reels</span></div>
+<div class="box"><div class="num">3〜5個</div><div>ハッシュタグは厳選が正解</div><span class="pill">SEO重視</span></div>
+<div class="box"><div class="num">週3〜4</div><div>Reels＋週2カルーセルが王道</div><span class="pill fb">継続命</span></div>
+</div>
+<div class="howto" style="margin-top:12px">
+<b>🪜 最短ステップ（今日からできる）</b>
+<ol class="step">
+<li><b>ジャンルを1つに絞る</b>（例：時短レシピ／40代ファッション／地域カフェ）。雑多投稿は伸びない。</li>
+<li><b>Reelsを週3本</b>＋ストーリーズ毎日1〜2枚。フィードは代表作だけ。</li>
+<li><b>投稿メーカー</b>でキャプション→<b>チェック採点で80点以上</b>→<b>週間計画</b>に予約メモ。</li>
+<li><b>初速30分</b>が勝負。投稿直後はコメント返し＋ストーリーズで誘導。</li>
+<li><b>週1で診断・記録</b>。伸びた型だけ残す（伸びない型は捨てる）。</li>
+</ol>
+</div>
+<div class="row">
+<button class="btn btn-ig" data-go="maker">✍️ 投稿を作る</button>
+<button class="btn btn-fb" data-go="plan">🗓️ 今週の計画を立てる</button>
+<button class="btn btn-ghost" data-go="diag">🩺 アカウント診断する</button>
+</div>
+<p class="small">根拠：①完走率→②DM送信率→③保存率→いいね率の順で評価（Instagram責任者A.Mosseri 2025年1月発信の3指標が起点。2026年8月時点の検証でも順序は不変）。非フォロワーへの拡散（Unconnected Reach）の鍵はシェアで、Reels視聴の5割超が非フォロワー経由。オリジナル・3分以内・縦型9:16が必須。水増しタグ・転載・透かし動画は減点。詳しくは📊根拠データタブ。</p>
+</div>
+
+<div class="card">
+<h2>⚡ 2026アルゴリズム早見表（IG / FB共通＋違い）</h2>
+<table>
+<tr><th>評価軸</th><th>内容</th><th>対策</th></tr>
+<tr><td><b>① 視聴維持・完走率（最重要）</b></td><td>最後まで見られるか・リピートされるか</td><td>冒頭3秒で結論・ジャンプカット3〜5秒・字幕必須</td></tr>
+<tr><td><b>② DM送信・シェア率</b></td><td>友達に送りたくなるか（新規リーチの源泉）</td><td>保存・共有したくなる実用情報／共感／診断系にする</td></tr>
+<tr><td><b>③ オリジナル性</b></td><td>自撮り・自作か／転載・透かしは減点</td><td>自分の声・顔・体験を入れる。UGCも自店で再編集</td></tr>
+<tr><td><b>④ キーワード適合（SEO）</b></td><td>「あなたのアルゴリズム」トピック一致</td><td>1〜2文目に検索語を自然に入れる＋代替テキスト</td></tr>
+<tr><td><b>⑤ 新鮮さ・関係性</b></td><td>同日投稿のReels優遇／交流履歴</td><td>予約投稿でゴールデンタイムに・コメント返信24h以内</td></tr>
+</table>
+<div class="grid2">
+<div class="okbox"><b>📸 IGの役割分担：</b>Reels＝新規獲得／カルーセル6〜10枚＝保存・教育／ストーリーズ＝親密度・誘導。比率目安 Reels 3〜4：カルーセル2：ストーリーズ毎日。</div>
+<div class="okbox"><b>📘 FBの役割分担：</b>Reels＝最大リーチ／ライブ＝高優遇・ファン化／写真・テキスト＝会話喚起。41%が未接続リーチ。外部リンク連発・毎日宣伝だけはNG。</div>
+</div>
+<div class="ev">📌 <b>この表の裏付け（要点）</b>：①完走最優先＝Mosseri発信＋2026年8月再検証で不変／②シェア最重視＝非フォロワー視聴5割超という構造上、DM送信が新規到達の主信号／③転載減点＝Meta 2026年3月「オリジナル優遇」発表。動画指紋で初出判定／④SEO＝「Your Algorithm」トピック設定がReels（2025年12月）→Explore（2026年4月）→Feed（2026年6月）へ拡大。キーワード明瞭な投稿が届きやすい／⑤新鮮さ＝推奨Reelsの3割超が同日投稿（Meta 2026年Q1決算、前年の約2倍）。
+<b class="src">出典：Meta公式発表・決算説明（2025Q4〜2026Q1）、Sprout Social 2025ベンチマーク、Social Insider 2025分析、SocialPilot 2026年8月検証。詳細・数値は📊根拠データタブ</b></div>
+</div>
+
+<div class="card">
+<h2>🕒 ゴールデンタイム自動提案（日本・2026傾向）</h2>
+<div class="grid2">
+<div>
+<label>プラットフォーム</label>
+<select id="gt_pf"><option value="ig">Instagram</option><option value="fb">Facebook</option></select>
+<label>ターゲット・業種</label>
+<select id="gt_who">
+<option value="general">一般・迷ったらこれ（水木 20-21時）</option>
+<option value="food">飲食（11:00／17:00前）</option>
+<option value="beauty">美容・ファッション（19-21時）</option>
+<option value="btob">BtoB・ビジネス（平日9-10時／13-15時・FB強）</option>
+<option value="mom">主婦・ファミリー（10時／13時／21時）</option>
+<option value="student">学生・Z世代（12時／20-22時・短尺）</option>
+</select>
+<button class="btn btn-primary btn-sm" onclick="suggestTime()">提案を見る</button>
+<div id="gt_out" class="output" style="display:none"></div>
+</div>
+<div>
+<h3>📌 鉄則</h3>
+<ul style="font-size:14px">
+<li>IG：平日 <b>12-13時／19-21時</b>、週末 <b>10-11時／14-16時</b>。Reelsは夜が強い。</li>
+<li>FB：平日 <b>8-10時／13-16時（水曜強）</b>、週末昼。BtoBは平日昼に集中。</li>
+<li>ピークの<b>30〜60分前</b>に投稿（浸透ラグ対策）。初速30分で拡散可否が決まる。</li>
+<li>最終的にはインサイトの「最もアクティブな時間」を週1確認して微調整。</li>
+</ul>
+<p class="small">ストーリーズはゴールデンの1〜2時間前に出してフィードへの導線に。</p>
+</div>
+</div>
+<div class="card">
+<h2>🆕 2026年9月時点・押さえるべき最新要点</h2>
+<table>
+<tr><th>要点</th><th>内容</th><th>出典</th></tr>
+<tr><td>順位付けは不変</td><td>2026年7〜8月の再検証でも「完走→DM送信→いいね」の順序に変更なし。新機能は出るが評価軸は同じ</td><td>SocialPilot 2026年8月検証</td></tr>
+<tr><td>最初は <b>5〜15%</b> に試し配達</td><td>公開直後はフォロワーの一部にだけ表示→反応で拡大可否を判定。だから初速30〜60分が命</td><td>AdCreate 2026年2月ガイド</td></tr>
+<tr><td>小規模アカウントに追い風</td><td>フォロワー1万人未満はデータ不足を補うため非フォロワーテストに出やすく、バズの上限がやや高い</td><td>Mosseri 2026年2月AMA（Likes.io 2026年9月更新まとめ）</td></tr>
+<tr><td>連載機能「Series」をテスト中</td><td>Reelsを束ねてプロフィールに専用タブ。保存・継続視聴を狙える。続報が出たら本ツールも更新</td><td>TechCrunch 2026年6月報道</td></tr>
+<tr><td>週 <b>3〜5投稿</b>が効率帯</td><td>960万投稿分析で週3〜5が到達効率の甘いゾーン。量より1本の質＋毎日ストーリーズ</td><td>Buffer 2026年7月分析</td></tr>
+</table>
+<h3>🗓️ 最初の30日マイルストン（初心者の道しるべ）</h3>
+<table>
+<tr><th>週</th><th>目標</th><th>合格ライン</th></tr>
+<tr><td>1週目</td><td>型を固める：Reels 2本＋投稿メーカー＋80点チェック運用開始</td><td>チェック80点以上が2本</td></tr>
+<tr><td>2週目</td><td>初速を掴む：GT投稿＋30分即レス＋Trial 1本</td><td>リーチ÷フォロワー比が1超えを1本</td></tr>
+<tr><td>3週目</td><td>柱を整える：保存・シェア・信頼を意識配分（3:2:2）</td><td>保存率2%超えが1本</td></tr>
+<tr><td>4週目</td><td>勝ち型を量産：伸びた1本の要素（フック・尺・テーマ）だけ横展開</td><td>勝ち型メモが3件以上</td></tr>
+</table>
+<div class="ev">📌 <b>注意</b>：「Mosseriが言った」とされる話はSNS上で歪曲・捏造も多い。重要な判断は一次情報（Meta公式・Mosseri本人の発信）か、一次情報を引く解説（Hootsuite・Later等）で裏取りする習慣を。
+<b class="src">出典：Likes.io 2026年9月更新まとめの問題提起より</b></div>
+</div>
+</section>
+
+<!-- IG -->
+<section id="ig" class="section">
+<div class="card">
+<h2>📸 Instagram攻略 2026（初心者→中級者）</h2>
+<span class="pill ig">Reels 35〜50%の滞在時間</span> <span class="pill">非フォロワー55%視聴</span> <span class="pill ok">Trial Reels活用</span>
+<h3>1. フォーマット別 正解</h3>
+<table>
+<tr><th>形式</th><th>目的</th><th>作り方のコツ</th><th>頻度</th></tr>
+<tr><td>Reels 30〜90秒</td><td>発見・フォロワー増</td><td>0-3秒フック＋字幕＋3-5秒でカット＋最後に保存CTA。90秒超は超有益時のみ</td><td>週3〜4</td></tr>
+<tr><td>カルーセル6〜10枚</td><td>保存・教育・信頼</td><td>1枚目＝結論＋ベネフィット、2枚目〜手順、最終＝保存・DM誘導</td><td>週2</td></tr>
+<tr><td>ストーリーズ</td><td>親密度・リピート</td><td>投票・質問・裏側。夜21-22時＋アンケートで交流</td><td>毎日1〜3</td></tr>
+<tr><td>Trial Reels</td><td>お試し拡散</td><td>攻めた企画はまず非フォロワーにテスト→良ければ本投稿</td><td>週1</td></tr>
+</table>
+<h3>2. バズる台本の方程式</h3>
+<div class="output">【0-3秒 フック】結論 or 逆張り or 数字
+例：「フォロワー100人でもDMが来る3秒ルール」
+【3-30秒 中身】3ステップ／ビフォアフ／失敗→成功（字幕＋実演）
+【終盤】保存メリット提示「保存して明日やってみて」
+【キャプション1行目】検索キーワード入りで要約（SEO）
+【CTA】保存・シェア・コメントのうち1つに絞る</div>
+<h3>3. キャプションSEO（タグより重要）</h3>
+<ul style="font-size:14px"><li>1〜2文目に狙う言葉（例：40代 時短レシピ／大阪 カフェ巡り）を自然に。</li><li>ハッシュタグは<b>3〜5個</b>に厳選。大＋中＋ニッチの組合せ。</li><li>代替テキスト（詳細設定→ alt）を日本語で丁寧に＝SEO枠。</li><li>文字数は短め（30語前後でもOK）。最後は質問1つ。</li></ul>
+<div class="ng">❌ NG：30個タグ・他人の動画転載・TikTok透かし・冒頭5秒の自己紹介・画質荒い・音なしで意味不明</div>
+<h3>4. 形式別ベンチマーク（目安・出典付き）</h3>
+<table>
+<tr><th>形式</th><th>リーチ</th><th>エンゲージメント率</th><th>読み解き</th></tr>
+<tr><td>Reels</td><td>写真の<b>約2.25倍</b></td><td><b>約1.23%</b></td><td>発見・新規獲得のエンジン。非フォロワー視聴が5割超</td></tr>
+<tr><td>カルーセル</td><td>写真の<b>約1.36倍</b></td><td><b>約0.55%</b>（Reelsより12%高い層も）</td><td>保存・教育向き。6〜10枚、長い解説は13枚前後がピーク</td></tr>
+<tr><td>写真1枚</td><td>基準</td><td><b>約0.45%</b></td><td>ブランド維持・速報向き。単体で伸ばす形式ではない</td></tr>
+</table>
+<div class="ev ig">📊 <b>数字の意味</b>：Reelsは「広く届く」、カルーセルは「深く残る」。だから王道比率は Reels 3〜4：カルーセル 2。Reelsの尺は <b>30〜90秒</b>が最も安定し、7〜15秒はトレンド系のみ。90秒超は構成力がないと完走率が崩れる。3分以内・縦型9:16は必須条件。
+<b class="src">出典：Sprout Social 2025 Content Benchmarks、Social Insider 2025 Instagram分析、Meta 2025年Q4報告。各アカウントで前後するため自アカウントの実測で補正すること</b></div>
+<h3>5. 2026年アップデート年表（追うべき変化だけ）</h3>
+<table>
+<tr><th>時期</th><th>変化</th><th>実務への影響</th></tr>
+<tr><td>2025年12月</td><td>「Your Algorithm」トピック設定がReelsに導入</td><td>ジャンル一貫性が重要に。雑多投稿は届きにくく</td></tr>
+<tr><td>2026年3月</td><td>オリジナルコンテンツ優遇を明言</td><td>転載・透かし・薄い切抜きは明確に減点へ</td></tr>
+<tr><td>2026年4月</td><td>トピック設定がExploreに拡大</td><td>キャプションのキーワード明瞭化が発見率に直結</td></tr>
+<tr><td>2026年6月</td><td>トピック設定がメインフィードに拡大</td><td>SEOキャプションの重要性がさらに上昇</td></tr>
+<tr><td>2026年8月</td><td>ランキング順序の変更なしを確認</td><td>完走→送信→いいねの順で作り込む方針を継続</td></tr>
+<tr><td>2026年9月</td><td>小規模優遇・誤検出緩和の整理が広まる</td><td>1万人未満のテスト配達の追い風を活かし、Trialで挑戦枠を確保</td></tr>
+</table>
+<div class="row"><button class="btn btn-ig btn-sm" data-go="maker">この型で投稿を作る</button><button class="btn btn-ghost btn-sm" data-go="tags">フック例を見る</button></div>
+</div>
+<div class="card">
+<h2>📈 伸ばす運用ルーティン（週30分×3回でOK）</h2>
+<div class="grid3">
+<div class="okbox"><b>月：仕込み</b><br>ネタ10個メモ→台本3本→撮影まとめ撮り。Trial 1本予約。</div>
+<div class="okbox"><b>水・金：投稿＋初動</b><br>GTに投稿→30分以内に全コメント返信→ストーリーズで「新投稿」告知＋質問。</div>
+<div class="okbox"><b>日：振り返り</b><br>完走・保存・DM送信率を記録。勝ち型だけ来週も。負け型は1要素だけ変えて再挑戦。</div>
+</div>
+<div class="ev ig">🔁 <b>なぜ「量より型」か</b>：質を落とした毎日投稿より、質を保った週3〜4本が推奨される。理由はシンプルで、1本ごとの完走・送信シグナルが弱いと、回数を重ねても学習データが溜まらないから。伸びた投稿は「フック・尺・テーマ・時間帯」の4要素に分解して記録し、当たりの要素だけ流用する。
+<b class="src">考え方：主要運用レポート各社（2025〜2026）の共通提言。効果測定の式は📊根拠データタブ</b></div>
+</div>
+<div class="card">
+<h2>🧠 維持率の科学（フックの次に効く編集術）</h2>
+<table>
+<tr><th>ルール</th><th>具体策</th><th>根拠・目安</th></tr>
+<tr><td>最初の <b>1.7秒</b>が分岐点</td><td>0.5秒で視覚の割り込み（ズーム・大テロップ・動作）→残り1秒で約束を明言</td><td>早期離脱で即減速。Reelsは共有されやすい違和感・問いかけ型が有効（outfame 2026年6月）</td></tr>
+<tr><td>平均視聴 <b>70%</b> を狙う</td><td>15秒×80%維持は60秒×40%に勝つ。短く濃く</td><td>70%超でExplore候補、50%割れで急減が目安（2026年検証まとめ）</td></tr>
+<tr><td>投資ウィンドウ <b>3〜15秒</b>を守る</td><td>前置き・挨拶・ロゴを全カット。約束の確認を即 INFORM</td><td>脱落の主戦場は冒頭ではなく3〜15秒（shortzly 2026年6月）</td></tr>
+<tr><td><b>10〜15秒ごと</b>に仕掛ける</td><td>未解決の問い（オープンループ）＋画角変化・Bロール・図解の割り込み</td><td>静止画トークは12〜15秒で飽きが来る。0.3秒超の間はカット</td></tr>
+<tr><td>無音前提で作る</td><td>動く字幕（単語ハイライト）＋画面文字に要点。話す言葉＝検索語に</td><td>無音視聴は6〜8割。画面文字・発話は検索索引にもなる（Metricool・Later 2026年）</td></tr>
+<tr><td>ループでおかわりを狙う</td><td>問いかけ回収・同画角戻し・一歩手前で終了・文途中切り</td><td>リプレイは最強の視聴信号。平均視聴100%超も可能</td></tr>
+<tr><td>顔出し＋具体数字</td><td>3秒以内に人の顔。具体名詞・数字で約束（「3設定」「5秒編集」）</td><td>顔あり冒頭は維持率が約35%高いとの報告あり</td></tr>
+</table>
+<div class="ev ig">✍️ <b>台本の型</b>：30秒＝75〜85語が目安。構成はフック（10語）→問題（25語）→解決（30語）→CTA（15語）。読みやすさは話し言葉・短文で（易しい文章ほど視聴が伸びる）。型は <b>PAS（問題→煽り→解決）／AIDA／BAB（前→後→橋渡し）</b> から内容で選ぶ。AIで10〜30案→人が選別、の流れが定番（9割超の成功者が人の目を通す）。
+<b class="src">出典：eliro 2026年4月フック指南、shortzly 2026年6月維持率指南、Postigniter 2026年9月分析、Metricool 2026年6月Reels指南</b></div>
+</div>
+<div class="card">
+<h2>🔗 連載・Series化で「また見に来る」を作る</h2>
+<ul style="font-size:14px">
+<li><b>命名固定</b>：「〇〇 Ep1／全10話」のように通し番号＋完結予告。発見回ごとに続きが見られる。</li>
+<li><b>毎回同じ約束</b>：冒頭3秒の型・字幕位置・締めCTAを統一。視聴習慣ができる。</li>
+<li><b>保存導線</b>：「シリーズ保存して次回から」を毎回一言。プロフィールの専用タブ（テスト中のSeries機能）に備える。</li>
+<li><b>Trialで試運転</b>：新連載のEp1はTrial Reelsで非フォロワー反応を見てから本格化。フックA/Bにも使える。</li>
+</ul>
+<div class="ev ig">📺 <b>背景</b>：Metaは2026年6月、Reelsの連載機能「Series」を一部でテスト開始（プロフィールに専用ハブ、順番視聴・保存可。収益化も検討中）。短尺の瞬間視聴から「継続視聴」への舵切りであり、連載型は追い風。
+<b class="src">出典：TechCrunch 2026年6月報道。教育系の20%が企業の連載投稿を求めるとの調査も（Sprout Q1 2026経由報告）</b></div>
+</div>
+</section>
+
+<!-- FB -->
+<section id="fb" class="section">
+<div class="card">
+<h2>📘 Facebook攻略 2026（ページ＋Reels＋グループ）</h2>
+<span class="pill fb">Reels最優遇</span> <span class="pill fb">ライブ高優遇</span> <span class="pill">未接続41%</span>
+<h3>0. 数字で見るFacebook 2026（押さえるべき5つ）</h3>
+<table>
+<tr><th>数字</th><th>意味</th><th>打ち手</th></tr>
+<tr><td>未接続リーチ <b>41%</b>（米国）</td><td>フィード視聴の4割が「フォロー外」からの推奨</td><td>Reelsで新規向けの分かりやすさを優先。内輪ネタはグループに</td></tr>
+<tr><td>動画視聴時間 <b>前年比＋8%</b></td><td>4年ぶりの大きな伸び。動画優遇は継続中</td><td>静止画＋テキスト中心の運用はReels併用へ切替</td></tr>
+<tr><td>推奨Reelsの<b>3割超が同日投稿</b></td><td>新鮮さが強い信号（前年の約2倍）</td><td>撮り溜め＋予約投稿でGTに安定供給</td></tr>
+<tr><td>オリジナルReelsの視聴・視聴時間 <b>約2倍</b></td><td>2025年下半期 vs 前年同期。転載の逆風が鮮明</td><td>自分の声・顔・現場映像を必ず混ぜる</td></tr>
+<tr><td>ページ平均リーチは <b>約2%</b> 台</td><td>通常投稿だけでは届かない構造</td><td>Reels＋ライブ＋グループの3本柱に寄せる</td></tr>
+</table>
+<div class="ev">📌 <b>背景の仕組み</b>：FBは候補収集→100超の予測モデルで反応予測→関連度スコアで並替え、という段階式。関係性・鮮度・滞在予測が効く。2026年は「オリジナル指紋で初出判定」「視聴者の興味一致アンケート（True Interest Survey）の試行」など、適合精度を上げる変更が続いている。だから小手先より「明確なテーマ×継続×会話」が効く。
+<b class="src">出典：Meta 2026年Q1決算説明、Meta 2026年3月「Rewarding Original Creators」発表、Meta 2025年Q4 Widely Viewed Content Report、Social Media Examiner 2026年4月解説</b></div>
+<h3>1. FBで伸びる優先順位</h3>
+<table>
+<tr><th>形式</th><th>評価</th><th>コツ</th></tr>
+<tr><td>Reels（縦型・オリジナル）</td><td>★★★★★</td><td>完走・リプレイ・当日新鮮さ。透かし・再投稿は減点。自分の声で解説が強い</td></tr>
+<tr><td>ライブ（定期）</td><td>★★★★☆</td><td>毎週同時間・30分〜。コメント拾い＋後日切り抜き→Reels・ストーリーズ化</td></tr>
+<tr><td>写真・テキスト</td><td>★★★☆☆</td><td>議論を生む問い・体験談。1投稿1テーマ、外部リンクはコメント欄に</td></tr>
+<tr><td>グループ</td><td>★★★★☆</td><td>価値提供8：宣伝2。質問投稿＋ライブで関係構築</td></tr>
+</table>
+<h3>2. FB特有の注意（2026強化）</h3>
+<div class="ng">❌ 低質扱い：無断転載・薄いリアクション動画・毎日リンク逃がし・釣り文句・宣伝100%・放置ページ</div>
+<div class="okbox">⭕ 有効：同一トピック継続（指紋で評価）・視聴者アンケート（True Interest）に好かれる明確テーマ・コメントへの丁寧返信・UGC活用（顧客動画＋自社解説を付加）</div>
+<div class="ev">📏 <b>FB版・見るべき指標（週次）</b>：①リーチ÷フォロワー数＞1か（推奨に乗れた目安）②保存・シェア率（いいね数より予測力が高い）③否定的フィードバック（非表示・表示を減らす・スヌーズ）の増減④動画の平均視聴時間。計算式と目安は📊根拠データタブにまとめています。</div>
+<h3>3. ビジネスページ復活プラン（14日）</h3>
+<div class="output">Day1-3：過去20投稿を娯楽/教育/信頼/販売に分類→販売過多なら教育を足す
+Day4-7：Reels週3＋写真1＋質問テキスト1を予約。プロフ・カバー・CTAボタン整備
+Day8-14：ライブ1回＋グループに先行公開＋全コメ返信。初速30-60分を死守
+指標：リーチ＞フォロワー数／保存・シェア率／否定的FB（非表示・スヌーズ）減</div>
+<div class="row"><button class="btn btn-fb btn-sm" data-go="maker">FB投稿を作る</button><button class="btn btn-ghost btn-sm" data-go="check">NGチェックする</button></div>
+</div>
+<div class="card">
+<h2>👥 グループ運営の実務（FB最大の到達枠）</h2>
+<table>
+<tr><th>施策</th><th>やり方</th><th>根拠・目安</th></tr>
+<tr><td>悩み起点で作る</td><td>ブランド名でなく「〇〇の悩み解決所」のように課題軸。価値8：宣伝2</td><td>活発なグループ到達はメンバーの4〜6割に達し得る（Pulpi 2026年3月）</td></tr>
+<tr><td>議論型を週2〜3</td><td>質問・投票・体験談。「あなたの場合は？」で終わる</td><td>返信が付く投稿が優先。新コメで数日前の投稿も再浮上（スレッド復活）</td></tr>
+<tr><td>コア常連を育てる</td><td>よく絡む10〜30人を名前で呼ぶ・紹介する</td><td>関与履歴の濃いメンバーほど表示が増える。人数より常連の濃さ</td></tr>
+<tr><td>月1ライブ</td><td>グループ限定Q&A。後日切り抜き→ページReelsへ</td><td>滞在・会話シグナルが強く、ページ全体の評価にも波及</td></tr>
+<tr><td>ページと相互送客</td><td>ページで予告→グループで本編、グループの名場面→ページで紹介</td><td>二系統の相乗せが定番（Group＋Pageエコシステム）</td></tr>
+<tr><td>24h以内に全返信</td><td>質問には追加質問で会話を2往復させる</td><td>返信率・会話の往復が評価対象。放置は沈黙の合図</td></tr>
+</table>
+<div class="ev">📌 <b>頻度の目安</b>：フィード3〜5／週、Reels 2〜4／週、ストーリーズ毎日、グループ2〜3／週が無理のない基準（業界中央値は週4.69投稿）。多すぎる連投は自投稿同士が競合する。
+<b class="src">出典：PostEverwhere 2026年ガイド、Pulpi 2026年3月、Metadata Reactor 2026年4月</b></div>
+</div>
+<div class="card">
+<h2>💬 会話を生む投稿技術（エサ禁止・本質歓迎）</h2>
+<ul style="font-size:14px">
+<li><b>禁止フレーズを使わない</b>：「コメントでYES」「友達をタグ付け」等の強要型は減点。代わりに思わず答えたくなる問い（オープンフック）にする。</li>
+<li><b>コメントの「長さ」を狙う</b>：一語より一文。一文より理由。「なぜそう思う？」まで添える。</li>
+<li><b>返信で会話を伸ばす</b>：投稿後60分の返信率が重要。全コメ返信＋追加質問で2往復。</li>
+<li><b>リンクは1コメ目に</b>：本文URLは到達ペナルティ。短い予告Reels＋詳細はコメント欄が定番。</li>
+<li><b>教育・信頼系が強い</b>：法人向けは娯楽より実用・啓発が安定。無音6割前提で字幕必須。</li>
+</ul>
+<div class="ev">📏 <b>目標値（目安）</b>：到達率5〜10%、到達あたり関与2〜4%、グループ月成長10%以上を追う。20投稿を形式×意図で分けて監査し、弱い形式を削る。
+<b class="src">出典：Pulpi 2026年3月、Cloudix 2026年ガイド、InfluencerDB 2026年5月（20投稿監査法）</b></div>
+</div>
+</section>
+
+<!-- MAKER -->
+<section id="maker" class="section">
+<div class="card">
+<h2>✍️ 投稿メーカー（IG / FB共通・コピペで完成）</h2>
+<div class="grid2">
+<div>
+<label>① プラットフォーム＋目的</label>
+<div class="row">
+<select id="m_pf" style="flex:1"><option value="Instagram">Instagram</option><option value="Facebook">Facebook</option><option value="両方">両方（IG→FB流用）</option></select>
+<select id="m_goal" style="flex:1"><option>フォロワーを増やしたい</option><option>保存・シェアを増やしたい</option><option>来店・申込につなげたい</option><option>信頼・ファンを作りたい</option></select>
+</div>
+<label>② ジャンル・誰向け？（例：40代向け 時短レシピ／大阪の子連れカフェ）</label>
+<input id="m_who" placeholder="例：忙しいワーママ向け 10分レシピ">
+<label>③ ネタ・伝えたい内容（箇条書きOK）</label>
+<textarea id="m_what" oninput="countChars()" placeholder="例：鶏むねがパサつかない茹で方／保存袋で味付け／翌日弁当にも使える"></textarea>
+<div id="m_count" class="small">入力すると尺の目安（30秒≈180字／60秒≈350字）を判定します。</div>
+<label>④ 形式</label>
+<select id="m_fmt"><option>Reels台本＋キャプション</option><option>カルーセル（6枚構成）＋キャプション</option><option>写真1枚＋キャプション</option><option>ストーリーズ＋フィード誘導文</option><option>Facebookテキスト＋質問</option><option>プロフィール文＋名前欄改善案</option><option>コメント誘導→DM台本</option></select>
+<label>⑤ トーン</label>
+<select id="m_tone"><option>初心者に優しく丁寧</option><option>テンポ良くプロっぽく</option><option>共感・寄り添い型</option><option>断言・逆張り型</option></select>
+<div class="row">
+<button class="btn btn-ig" onclick="makePost()">✨ 生成する</button>
+<button class="btn btn-ghost" onclick="clearMaker()">クリア</button>
+</div>
+</div>
+<div>
+<label>⑥ キーワード（SEO用・カンマ区切り 2〜4語）</label>
+<input id="m_kw" placeholder="例：鶏むね レシピ, 時短おかず, 作り置き">
+<label>⑦ CTA（行動喚起）</label>
+<select id="m_cta"><option>保存してあとで見返してね</option><option>友達にシェアして教えてあげて</option><option>コメントで「やってみたい」と教えてね</option><option>DMで「レシピ」と送ってね</option><option>フォローして次回も受け取ってね</option></select>
+<label>生成結果（コピーしてそのまま使えます）</label>
+<div id="m_out" class="output">左を入力して「生成する」を押してください。フック・台本・キャプション・代替テキスト案まで自動作成します。</div>
+<div class="row">
+<button class="btn btn-primary btn-sm" onclick="copyText('m_out')">📋 コピー</button>
+<button class="btn btn-ghost btn-sm" onclick="savePlanFromMaker()">🗓️ 週間計画に追加</button>
+<span id="m_copied" class="copy-ok"></span>
+</div>
+<p class="small">生成ロジック：冒頭フック→3点構成→保存理由→SEO1行目→CTAの型。2026推奨（完走・DM送信・3〜5タグ・代替テキスト）を自動反映。</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TAGS -->
+<section id="tags" class="section">
+<div class="card">
+<h2>🏷️ ハッシュタグ＆フック・ジェネレーター</h2>
+<div class="grid2">
+<div>
+<label>ジャンルの核となる言葉（例：時短レシピ／40代コーデ／大阪カフェ）</label>
+<input id="t_core" placeholder="例：時短レシピ">
+<label>サブ要素・地域・悩み（任意）</label>
+<input id="t_sub" placeholder="例：ワーママ 大阪 作り置き">
+<div class="row">
+<button class="btn btn-primary" onclick="makeTags()">タグを作る</button>
+<button class="btn btn-ghost btn-sm" onclick="copyText('t_out')">コピー</button>
+</div>
+<div id="t_out" class="output">例：#時短レシピ #ワーママごはん #作り置きおかず … 大中小＋ニッチの5個セットで提案します。</div>
+<p class="small">ルール：3〜5個厳選。大（10万〜）1＋中（1万〜10万）2＋ニッチ（地域・悩み）2。コメント欄でなく本文末に。毎回使い回しはNG。</p>
+</div>
+<div>
+<label>フック（冒頭3秒）の型を選ぶ</label>
+<select id="h_type">
+<option value="num">数字・ベネフィット型</option>
+<option value="ng">NG・逆張り型</option>
+<option value="ques">質問・診断型</option>
+<option value="before">ビフォアフ型</option>
+<option value="secret">裏技・秘密型</option>
+</select>
+<label>テーマ（例：鶏むねを柔らかくする）</label>
+<input id="h_theme" placeholder="例：鶏むねを柔らかくする">
+<button class="btn btn-ig btn-sm" onclick="makeHook()">フック10連を生成</button>
+<div id="h_out" class="output">テーマを入れて生成。例：「フォロワー100人でも保存される…」など量産します。</div>
+<div class="row"><button class="btn btn-ghost btn-sm" onclick="copyText('h_out')">コピー</button></div>
+</div>
+</div>
+</div>
+<div class="card">
+<h2>💬 コメント返し・DMテンプレ（コピー用・タップでコピー）</h2>
+<div id="tpl_replies"></div>
+</div>
+<div class="card">
+<h2>🔍 SEOキーワード発掘ワーク（5分でできる）</h2>
+<ol class="step" style="font-size:14px">
+<li><b>IG検索欄に入力→候補をメモ</b>：狙う言葉を途中まで打つと出る補完は、実際に探されている言葉。そのまま1〜2文目・画面文字・発話に入れる。</li>
+<li><b>プロフィール名に入れる</b>：表示名・ユーザー名は検索対象。「地域＋職種」（例：大阪｜時短レシピ）で索引されやすく。</li>
+<li><b>話す・映す・書くの三重化</b>：発話（文字起こし）・画面文字・キャプション・代替テキストに同じ核キーワード。どれか欠けると取りこぼす。</li>
+<li><b>Googleも見る</b>：IG投稿はGoogle検索にも出る時代。 candidate ではなく悩み語（「鶏むね パサつく」）で書くと外部流入も狙える。</li>
+<li><b>効果は2〜4週間で判定</b>：検索系は即効でなく蓄積。週次で発見経路（検索・Explore・Reels面）を追う。</li>
+</ol>
+<div class="ev ig">🏷️ <b>タグのNG</b>：30個詰め・毎回同じ使い回し・無関係タグはAI分類を混乱させる。3〜5個厳選が定番で、上級者は0個＋キーワード集中の例も。量でなく適合で選ぶ。
+<b class="src">出典：Later 2026年5月SEO指南（11の最適化手順・5-3-1則・効果期間の目安）、Metricool 2026年6月、Measure Marketing 2026年7月（Google索引・AI要約の視点）</b></div>
+</div>
+</section>
+
+<!-- PLAN -->
+<section id="plan" class="section">
+<div class="card">
+<h2>🗓️ 週間コンテンツ計画（週3Reels＋2カルーセル自動雛形）</h2>
+<p class="small">入力は自動保存（このブラウザのみ）。印刷・スクショでそのまま使えます。「雛形を入れる」で王道パターンを一括セット。</p>
+<div class="row">
+<button class="btn btn-primary btn-sm" onclick="fillTemplate()">⚡ 王道ひな形を入れる</button>
+<button class="btn btn-ghost btn-sm" onclick="clearPlan()">全消去</button>
+<button class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ 印刷 / PDF</button>
+</div>
+<div style="height:10px"></div>
+<div class="calendar" id="cal"></div>
+<div class="row">
+<button class="btn btn-fb btn-sm" onclick="savePlan()">💾 保存した</button><span id="plan_msg" class="copy-ok"></span>
+</div>
+<h3>📦 ネタストック（思いついたら追記→計画に回す）</h3>
+<textarea id="ideas" placeholder="例：・冷凍うどんで5分カルボ・100均収納の失敗談・お客様の声スクショ解説…"></textarea>
+</div>
+<div class="card">
+<h2>⚖️ コンテンツ柱バランスチェッカー（理想 30・25・20・15・10）</h2>
+<p class="small">直近の投稿割合を入力。保存＝実用、シェア＝拡散、信頼＝人柄・裏側、実績＝お客様の声、オファー＝販売。</p>
+<div class="grid3">
+<div><label>保存（理想30）</label><input type="number" id="pil_save" value="30"></div>
+<div><label>シェア（理想25）</label><input type="number" id="pil_share" value="25"></div>
+<div><label>信頼（理想20）</label><input type="number" id="pil_trust" value="20"></div>
+</div>
+<div class="grid3">
+<div><label>実績（理想15）</label><input type="number" id="pil_proof" value="15"></div>
+<div><label>オファー（理想10）</label><input type="number" id="pil_offer" value="10"></div>
+<div><label>&nbsp;</label><button class="btn btn-primary btn-sm" onclick="pillarCheck()">判定する</button></div>
+</div>
+<div id="pil_out" class="output">数値を入れて「判定する」。直近20投稿の分類監査と併用がおすすめ。</div>
+<div class="ev">📐 <b>柱の考え方</b>：旧来の「教育・娯楽・販促」では粗すぎる。各柱を保存・送信などの信号に対応づけ、週4投稿なら保存1・シェア1・信頼1・実績／オファー交互1が目安。偏りの典型は「保存過多（資源止まり）」「オファー過多（疲れ）」「無秩序（分類不能）」。
+<b class="src">出典：SocialBoost 2026年7月ピラー論（保存≈10倍・送信≈15倍の重み、Sprout Q1 2026調査引用）。週の計画表と見比べて調整すること</b></div>
+</div>
+</section>
+
+<!-- CHECK -->
+<section id="check" class="section">
+<div class="card">
+<h2>✅ 投稿前チェック採点（80点以上でGO）</h2>
+<p class="small">タップでチェック。点数は自動計算。FB・IG共通の減点ポイントを網羅。</p>
+<div id="checks"></div>
+<h3>スコア：<span id="score_num">0</span>点 / 100点</h3>
+<div class="score-bar"><div id="score_bar"></div></div>
+<div id="score_msg" style="margin-top:8px;font-weight:800"></div>
+<div class="row"><button class="btn btn-ghost btn-sm" onclick="resetChecks()">リセット</button></div>
+</div>
+<div class="card">
+<h2>⏱️ 投稿後60分の初速チェックリスト</h2>
+<p class="small">公開直後はフォロワーの5〜15%に試し配達される時間。この60分が拡大可否を決めます。</p>
+<label class="check"><input type="checkbox"><span>投稿 <b>15〜30分前</b>にストーリーズで予告した（ウォームアップ）</span></label>
+<label class="check"><input type="checkbox"><span>コメントに<b>全返信</b>＋追加質問で会話を伸ばした</span></label>
+<label class="check"><input type="checkbox"><span>価値あるコメントを1件<b>ピン留め</b>した（補足・次の一手）</span></label>
+<label class="check"><input type="checkbox"><span>ストーリーズで新投稿を告知＋「保存・シェア」の一言を添えた</span></label>
+<label class="check"><input type="checkbox"><span>早期KPIを記録した（再生・到達・保存・送信・平均視聴）</span></label>
+<div class="ev">🧭 <b>分岐判断</b>：保存・送信が低い→要点・CTAが不明瞭（内容の問題）。平均視聴が低い→フックが遅い（冒頭の問題）。切り分けが8割。
+<b class="src">出典：zeely 2026年3月初速指南（1時間チェックリスト・保持率の診断）、AdCreate 2026年2月（初速30分で2〜3倍差）</b></div>
+</div>
+</section>
+
+<!-- DIAG -->
+<section id="diag" class="section">
+<div class="card">
+<h2>🩺 アカウント健康診断（30秒・10問）</h2>
+<div id="diag_q"></div>
+<div class="row"><button class="btn btn-primary" onclick="diagScore()">診断する</button></div>
+<div id="diag_out" class="output" style="display:none"></div>
+</div>
+<div class="card">
+<h2>📊 成長記録（週1入力→グラフ化）</h2>
+<p class="small">フォロワー・リーチ・保存率などをメモ。継続のモチベ維持に。データはこのブラウザに保存。</p>
+<div class="grid3">
+<div><label>日付</label><input type="date" id="r_date"></div>
+<div><label>フォロワー数</label><input type="number" id="r_fol" placeholder="例：1250"></div>
+<div><label>週間リーチ</label><input type="number" id="r_reach" placeholder="例：8400"></div>
+</div>
+<div class="grid3">
+<div><label>保存数（代表投稿）</label><input type="number" id="r_save" placeholder="例：120"></div>
+<div><label>投稿本数/週</label><input type="number" id="r_post" placeholder="例：4"></div>
+<div><label>メモ</label><input id="r_memo" placeholder="例：夜20時投稿が好調"></div>
+</div>
+<div class="row"><button class="btn btn-ig btn-sm" onclick="addRecord()">＋ 記録する</button><button class="btn btn-ghost btn-sm" onclick="clearRecords()">全削除</button></div>
+<canvas id="chart" width="800" height="220"></canvas>
+<div id="r_list" style="font-size:13px;margin-top:8px"></div>
+</div>
+</section>
+
+<!-- DATA -->
+<section id="data" class="section">
+<div class="card">
+<h2>📊 根拠データ集（2025〜2026・出典付き）</h2>
+<p class="small">このツールの助言はすべて下記の公開情報に紐づいています。数値は調査条件で変動するため「傾向」として使い、最終判断はご自身のインサイトで。</p>
+<h3>A. 効果測定の計算式（週1で記録する4指標）</h3>
+<table>
+<tr><th>指標</th><th>計算式</th><th>健全さの目安</th><th>落ちた時の処方</th></tr>
+<tr><td><b>保存率</b></td><td>保存数 ÷ リーチ ×100</td><td>2%以上で優良</td><td>実用情報・手順・まとめを追加。「保存して明日やる」CTAを明示</td></tr>
+<tr><td><b>シェア（送信）率</b></td><td>シェア数 ÷ リーチ ×100</td><td>1%以上で優良</td><td>共感・診断・あるある要素を足す。送りたくなる一文を冒頭に</td></tr>
+<tr><td><b>完走率</b></td><td>最後まで再生 ÷ 再生開始 ×100</td><td>Reels 40%以上が目標</td><td>尺を詰める・3〜5秒でカット・結論を前に。90秒超を見直し</td></tr>
+<tr><td><b>リーチ÷フォロワー比</b></td><td>リーチ ÷ フォロワー数</td><td>1超え＝推奨に乗れた合図</td><td>1未満が続く→テーマ・フック・時間帯のいずれかを変更</td></tr>
+</table>
+<div class="ev">📝 <b>補足</b>：いいね数は分母が大きく予測力が低いため、保存・シェア・完走を優先して追う。否定的FB（非表示・スヌーズ）が増えたら、頻度を落として質に戻すのが先。
+<b class="src">考え方：Metaのランキング説明（反応予測＋関連度スコア方式）と主要分析各社の測定指針を統合した実務目安。「目安」は一般論であり保証値ではない</b></div>
+</div>
+<div class="card">
+<h2>🧭 反応が落ちた時の30分監査フロー</h2>
+<div class="output">Step1（10分）：直近10投稿を「娯楽／教育／信頼／販売」に分類
+→ 販売過多なら教育＋信頼を足す（全部が「買って」は学習上不利）
+
+Step2（10分）：各投稿を3点採点
+①保持：冒頭3秒で続きが見たいか／完走できる尺か
+②独自性：自分の声・顔・体験が入っているか（転載・透かしは即修正対象）
+③明確性：1〜2文目に検索語があるか／CTAは1つか
+
+Step3（10分）：次週の処方を1行で決める
+例：「尺を60→35秒に」「フックを数字型に統一」「投稿を20:00の30分前に」
+→ 変えるのは1要素だけ。同時に3つ変えると検証にならない</div>
+<div class="ev">🔍 <b>根拠</b>：不振時に見るべき3軸（保持・独自性・明確性）は、2026年のランキング変更点（完走重視・オリジナル優遇・トピック適合）をそのまま点検項目に落としたもの。
+<b class="src">枠組み：海外分析レポートの監査テンプレート（30分監査）の考え方を初心者向けに再構成</b></div>
+</div>
+<div class="card">
+<h2>📈 追加ベンチマーク（2026年報告から抜粋）</h2>
+<table>
+<tr><th>指標</th><th>目安</th><th>出典・注意</th></tr>
+<tr><td>Reels平均視聴率</td><td><b>70%超</b>で推奨候補、<b>50%割れ</b>で急減</td><td>2026年検証まとめ。短尺×高維持が長い×低維持に勝つ</td></tr>
+<tr><td>DM送信率（到達あたり）</td><td><b>2%超</b>で強い拡散信号、<b>3%超</b>でさらに加速</td><td>outfame 2026年6月。「誰に送るか」が浮かぶ具体性が鍵</td></tr>
+<tr><td>柱の重み</td><td>保存≈いいねの<b>10倍</b>、送信≈<b>15倍</b></td><td>SocialBoost 2026年7月。比率は保存30・共有25・信頼20・実績15・販売10</td></tr>
+<tr><td>週投稿数</td><td><b>3〜5本</b>が効率帯＋ストーリーズ毎日</td><td>Buffer 960万投稿分析 2026年7月。1日2超の連投は自競合に注意</td></tr>
+<tr><td>曜日・時間帯（全体傾向）</td><td><b>火〜木</b>・<b>18〜21時</b>が強め、週末は弱め</td><td>Printful 2026年8月。形式を問わず同窓。最終的には自インサイトで補正</td></tr>
+<tr><td>グループ到達</td><td>活発ならメンバーの<b>4〜6割</b></td><td>Pulpi 2026年3月。ページ通常投稿の1〜2%台と対照的</td></tr>
+</table>
+<p class="small">※ 母集団・時期・地域で変動します。「自アカウントの実測＞全体平均」の優先順位で使ってください。</p>
+</div>
+<div class="card">
+<h2>🗓️ 初心者7日間アクションプラン（初週の型）</h2>
+<table>
+<tr><th>日</th><th>やること（30分）</th><th>なぜ</th></tr>
+<tr><td>Day1</td><td>ジャンル宣言＋過去投稿の4分類監査</td><td>方向固定が全施策の前提。Your Algorithm時代は一貫性が届き方を左右</td></tr>
+<tr><td>Day2</td><td>フック10連＋台本2本を作成（投稿メーカー）</td><td>冒頭3秒の質が完走率を決める。量産前に型を固める</td></tr>
+<tr><td>Day3</td><td>まとめ撮り（2〜3本）＋字幕付け</td><td>音なし視聴に対応。3〜5秒カットで離脱防止</td></tr>
+<tr><td>Day4</td><td>1本目をGTの30〜60分前に投稿＋30分即レス</td><td>初速シグナルが拡散可否を決める</td></tr>
+<tr><td>Day5</td><td>攻め企画をTrial Reelsでテスト</td><td>フォロワーに嫌われず非フォロワー反応を測定</td></tr>
+<tr><td>Day6</td><td>ストーリーズで質問＋新投稿へ誘導</td><td>親密度シグナルを積み上げ、次回投稿の土台に</td></tr>
+<tr><td>Day7</td><td>4指標を記録＋勝ち型を1行メモ</td><td>伸びた要素だけ来週に残す（🩺診断・記録タブ）</td></tr>
+</table>
+</div>
+<div class="card">
+<h2>📚 出典一覧（発行者・時期）</h2>
+<table>
+<tr><th>#</th><th>内容</th><th>発行者・時期</th></tr>
+<tr><td>1</td><td>Reels評価の3指標（視聴時間・リーチあたりいいね・DM送信）</td><td>Instagram責任者A.Mosseri発信・2025年1月</td></tr>
+<tr><td>2</td><td>形式別リーチ・エンゲージメント比較（Reels 2.25倍／1.23%等）</td><td>Sprout Social 2025 Content Benchmarks、Social Insider 2025分析</td></tr>
+<tr><td>3</td><td>Reelsの滞在シェア・非フォロワー視聴比率・Trial Reels解説</td><td>Meta 2025年Q4報告、TrueFuture Media 2026年1〜2月ガイド</td></tr>
+<tr><td>4</td><td>ランキング順序の再検証（完走→送信→いいね不変）、Your Algorithm拡大史</td><td>SocialPilot 2026年8月検証、Later 2026年6月解説、Hootsuite 2026年7月解説</td></tr>
+<tr><td>5</td><td>動画視聴＋8%、同日投稿3割、オリジナル2倍、未接続41%</td><td>Meta 2026年Q1決算説明、Meta 2025年Q4 Widely Viewed Content Report</td></tr>
+<tr><td>6</td><td>オリジナル優遇の明言・動画指紋による初出判定の仕組み</td><td>Meta 2026年3月「Rewarding Original Creators」発表、Social Media Examiner 2026年4月解説</td></tr>
+<tr><td>7</td><td>Feed／Reels／Storiesの段階式ランキングと予測モデルの説明</td><td>SocialBee 2026年7月解説、Gyre 2026年8月解説</td></tr>
+<tr><td>8</td><td>日本の曜日・時間帯傾向（IG 12-13時／19-21時、FB 平日昼・水曜強等）</td><td>Social Servant 2026年3月、SNSCHOOL 2026年7月、総務省「情報通信メディアの利用時間」調査</td></tr>
+<tr><td>9</td><td>キャプションSEO（1〜2文目のキーワード・代替テキスト・3〜5タグ）</td><td>TrueFuture Media 2026年1月ガイド、各運用レポート共通提言</td></tr>
+<tr><td>10</td><td>面別シグナル（Feedは保存・コメ・滞在、Reelsは1.7秒・送信、Storiesは関係性）</td><td>outfame 2026年6月、Likes.io 2026年9月更新</td></tr>
+<tr><td>11</td><td>維持率の編集則（70%・投資窓3〜15秒・10〜15秒の仕掛け・ループ）</td><td>shortzly 2026年6月、eliro 2026年4月、Postigniter 2026年9月</td></tr>
+<tr><td>12</td><td>投稿量・時間帯の実測（週3〜5本、火〜木・18〜21時、初速の重要性）</td><td>Buffer 2026年7月（960万投稿）、Printful 2026年8月、AdCreate 2026年2月</td></tr>
+<tr><td>13</td><td>柱配分（保存30・共有25・信頼20・実績15・販売10）と重み付け</td><td>SocialBoost 2026年7月（Sprout Q1 2026調査引用）</td></tr>
+<tr><td>14</td><td>連載Seriesのテスト・コメント→DM自動化の3方式・グループ高到達</td><td>TechCrunch 2026年6月、ReplyZen 2026年5月、Pulpi 2026年3月</td></tr>
+</table>
+<p class="small">※ URLは割愛（検索で発行者名＋時期＋件名を確認できます）。数値は調査母集団・時期で変動します。本ツールは「傾向×実務手順」に落とし込むことを目的としています。</p>
+</div>
+</section>
+
+<!-- LIB -->
+<section id="lib" class="section">
+<div class="card">
+<h2>📚 そのまま使える台本テンプレ集</h2>
+<details open><summary>① Reels鉄板台本（30秒・時短系）</summary><div class="output">0-3秒：「〇〇で悩んでる人、これ見て！結論は△△」
+4-10秒：失敗例（共感）「私も前は〜だった」
+11-25秒：手順3つ（①②③・字幕＋手元動画）
+26-30秒：「保存して明日やってみて＋フォローで次回は××」
+キャプション1行目：【40代 時短レシピ】鶏むねがパサつかない茹で方3STEP</div></details>
+<details><summary>② カルーセル6枚構成（保存率UP）</summary><div class="output">1枚目：結論＋ベネフィット（保存理由）
+2枚目：共感・あるある
+3-5枚目：手順・比較・図解
+6枚目：まとめ＋保存CTA＋次回予告</div></details>
+<details><summary>③ FB質問投稿テンプレ</summary><div class="output">「〇〇派？××派？私は△△でした。理由は…
+あなたはどっち？コメントで教えてください👇」
+→返信は全員に24h以内。会話が伸びればリーチ拡大。</div></details>
+<details><summary>④ ストーリーズ誘導テンプレ</summary><div class="output">1枚目：新投稿の1秒切り抜き＋「新投稿🔥」
+2枚目：アンケート「知ってた？ 知らなかった？」
+3枚目：リンクスタンプ「詳しくはこちら」</div></details>
+<details><summary>⑤ UGC（お客様投稿）の安全な転載テンプレ</summary><div class="output">【手順】①必ず事前に許可DM（使用範囲・期間を明記）②自社の解説・字幕・ビフォアフ比較を付加して再編集
+【キャプション例】「お客様の〇〇さん（許可済）に教わった△△を、スタッフが検証してみました」
+→ ただの repost は減点対象。自社の付加価値（検証・解説・比較）が必須。
+根拠：Meta 2026年3月のオリジナル優遇は「意味のある付加がある二次利用」は評価対象。UGCはECの要のため完全排除ではないが要注視。</div></details>
+<details><summary>⑥ FBライブ30分台本（ファン化用）</summary><div class="output">0-5分：挨拶＋今日の結論＋コメント募集（名前を呼ぶ）
+5-20分：実演・解説（質問を拾いながら、3つのポイントに絞る）
+20-28分：Q&A＋次回予告（グループ先行・特典の案内）
+28-30分：まとめ＋切り抜き予告「後日Reelsで復習できます」
+→ 終了後は切り抜き→Reels・ストーリーズ化で二度おいしい。毎週同時間が理想。
+根拠：ライブは滞在・会話シグナルが強く、定期配信はページの活動信号として評価される。</div></details>
+<details><summary>⑦ プロフィール最適化テンプレ（検索対応）</summary><div class="output">【表示名】〇〇｜核キーワード1語（例：大阪｜時短レシピ）
+【1行目】誰の悩みを解決するか（例：忙しいワーママの夕食づくり）
+【2行目】何を発信するか＋頻度（例：10分レシピを毎週火金に投稿）
+【3行目】実績・証拠（例：保存数累計○万／掲載歴）
+【導線】リンク1つ＋ハイライト「初めての人へ」＋代表作3つをピン留め
+根拠：表示名・自己紹介はIG検索の対象。検索語で書くのが要点（Later 2026年5月）。</div></details>
+<details><summary>⑧ コメント誘導→DMテンプレ（見込み化）</summary><div class="output">【投稿CTA】「コメントで「○○」と送ってね」（キーワードは1投稿1語）
+【公開返信】「送りました✨ DMを確認してね」＋一言お礼（証拠・安心用）
+【自動DM】①お礼→②約束の資料・リンク→③保存＋フォローのお願い（3通以内）
+【注意】Meta公認の自動化経路で行う。過剰連投・スパム的運用は制限対象。
+根拠：コメント→DMは見込み化の定番導線。方式は①無料標準機能②ManyChat等③AI応答の3択（ReplyZen 2026年5月比較）。</div></details>
+<details><summary>⑨ シリーズ予告・継続視聴テンプレ</summary><div class="output">【Ep冒頭】「〇〇 Ep○／全○話」＋今回の約束を3秒で
+【Ep末尾】「次回は△△。シリーズ保存して待っててね」
+【概要欄】全話リンク集＋1行要約（検索語入り）
+→ 試験中のSeries機能（プロフィール専用タブ・順番視聴）にそのまま載せられる形に。
+根拠：TechCrunch 2026年6月報道。継続視聴・保存を狙う連載は追い風。</div></details>
+</div>
+<div class="card">
+<h2>❓ よくある質問（根拠付きで回答）</h2>
+<details open><summary>Q. 毎日投稿すべき？</summary><div class="output">A. いいえ。質を保てる週3〜4本（Reels）＋毎日ストーリーズが起点。弱いシグナルの量産は学習が溜まらず逆効果。
+根拠：各社レポート共通提言。完走・送信の1本あたりの質が拡散を決める構造のため。</div></details>
+<details><summary>Q. ハッシュタグは何個？コメント欄と本文どちら？</summary><div class="output">A. 3〜5個に厳選し、本文末に。大1＋中2＋ニッチ2の組合せで、毎回1〜2個は入れ替え。
+根拠：2026年はタグ量産よりキャプションSEO（1〜2文目のキーワード＋代替テキスト）が発見に効く。タグは補助線。</div></details>
+<details><summary>Q. 投稿時間は何時が正解？</summary><div class="output">A. 出発点はIG：平日12-13時／19-21時、FB：平日8-10時／13-16時（水曜強）。ただし最終回答は自分のインサイトの「最もアクティブな時間」の30〜60分前。
+根拠：初速30分の反応が拡散可否を左右するため、ピーク直前投下が定石。業種別補正は🕒提案機能で。</div></details>
+<details><summary>Q. 他人のバズ動画を引用・転載してもいい？</summary><div class="output">A. そのまま転載はNG（減点）。使うなら実質的な付加（検証・解説・比較・自分の体験）を足して自作化。TikTok等の透かし付きは特に不利。
+根拠：Meta 2026年3月オリジナル優遇＋動画指紋による初出判定。意味ある二次利用は評価対象。</div></details>
+<details><summary>Q. フォロワーが少ないと不利？</summary><div class="output">A. Reelsは規模と無関係に評価される。完走・送信が強ければ500フォロワーでも数万リーチが出る設計。一方、常にフォロワー数未満のリーチは内容シグナル不足の合図。
+根拠：リーチ÷フォロワー比の考え方（推奨経由の可視化）。FBでも未接続41%と新規流入枠が大きい。</div></details>
+<details><summary>Q. 外部リンク（通販・予約ページ）を貼りたい</summary><div class="output">A. FB・IGとも本文リンク連発は不利。FBはコメント欄に、IGはストーリーズのリンクスタンプ＋プロフィール集約が定石。リンク投稿は全体の2割以下に。
+根拠：プラットフォーム外への離脱を促す投稿は滞在予測が下がり、関連度スコアで不利になる構造のため。</div></details>
+<details><summary>Q. プロフィールはどう書くのが正解？</summary><div class="output">A. 表示名に核キーワード1語＋自己紹介3行（誰の／何を／証拠・頻度）＋リンク1つ＋代表作ピン留め。検索語で書く。
+根拠：表示名・自己紹介はIG検索の対象。検索欄の補完候補＝実際に探されている言葉（Later 2026年5月）。テンプレ⑦をそのまま使用可。</div></details>
+<details><summary>Q. 自動DM・外部ツールは安全？</summary><div class="output">A. Meta公認の経路（標準機能・公認ツール）で、1投稿1キーワード・3通以内の節度運用なら定番施策。無公認の大量自動化は制限リスク。
+根拠：2026年は公認ツール群が整備され、方式別の比較情報も公開されている（ReplyZen 2026年5月等）。本ツールの⑧は節度運用前提。</div></details>
+<details><summary>Q. 伸び悩みは何週間で見切る？</summary><div class="output">A. 検索系の効果は2〜4週間、土台固めは2〜3か月の目安。週次で4指標を見て、変えるのは1要素ずつ。30分監査→1要素変更→1週間観察の輪を回す。
+根拠：Later 2026年5月（SEO効果期間の目安）、Buffer 2026年7月（継続の複利）。焦った全面変更は検証にならない。</div></details>
+</div>
+<div class="card">
+<h2>📖 初心者用語集（12語だけ覚えればOK）</h2>
+<table>
+<tr><th>用語</th><th>意味</th><th>何をすればいい？</th></tr>
+<tr><td>リーチ</td><td>見た人数</td><td>Reelsで非フォロワーに広げる</td></tr>
+<tr><td>完走率</td><td>最後まで見た割合</td><td>短く・テンポ良く・字幕</td></tr>
+<tr><td>保存・シェア</td><td>後で見たい／送りたい</td><td>実用・共感・診断系にする</td></tr>
+<tr><td>インサイト</td><td>無料分析</td><td>週1で時間帯・伸び型確認</td></tr>
+<tr><td>代替テキスト</td><td>画像説明文＝SEO枠</td><td>キーワード入りで丁寧に</td></tr>
+<tr><td>Trial Reels</td><td>非フォロワーお試し公開</td><td>攻め企画のテストに</td></tr>
+<tr><td>CTA</td><td>行動喚起文</td><td>保存／ share ／コメント1つに絞る</td></tr>
+<tr><td>UGC</td><td>顧客の投稿</td><td>許可取り再掲＋自社解説を付加</td></tr>
+<tr><td>Series</td><td>Reelsの連載機能（テスト中）</td><td>通し番号＋保存導線で継続視聴を狙う</td></tr>
+<tr><td>コメDM</td><td>合言葉コメント→DM配布の導線</td><td>1投稿1語・3通以内・公認経路で</td></tr>
+<tr><td>ピラー</td><td>柱配分（保存30等）</td><td>偏り診断は柱チェッカーで</td></tr>
+<tr><td>初速</td><td>投稿後60分の反応速度</td><td>全返信＋告知＋記録が定番</td></tr>
+</table>
+</div>
+<div class="card">
+<h2>🚫 やりがちNG 10選（減点リスト）</h2>
+<div id="ng_list"></div>
+</div>
+</section>
+</main>
+
+<footer>© 2026 SNS攻略ナビ・学習用ツール。Meta公式発表・主要調査（2025-2026）の公開情報を元に編集。一般傾向であり効果を保証しません。最終判断はご自身のインサイトで。データはlocalStorageのみ・外部送信なし。</footer>
+<div class="toast" id="toast">コピーしました</div>
+
+<script>
+const $=id=>document.getElementById(id);
+// tabs
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+function show(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.t===t));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===t));window.scrollTo({top:0,behavior:'smooth'});}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',1600);}
+function copyStr(txt,done){
+ txt=txt||'';
+ const ok=()=>{toast('コピーしました📋');if(done)done();};
+ try{
+  if(window.isSecureContext!==false&&navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(txt).then(ok).catch(()=>fallbackCopy(txt,ok));
+  }else fallbackCopy(txt,ok);
+ }catch(e){fallbackCopy(txt,ok);}
+}
+function fallbackCopy(txt,ok){
+ try{
+  const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  const done=document.execCommand('copy');ta.remove();
+  if(done)ok();else toast('コピーできませんでした（長押しで選択してください）');
+ }catch(e){toast('コピーできませんでした（長押しで選択してください）');}
+}
+function copyText(id){const el=$(id);const txt=el.innerText||el.value||'';copyStr(txt,()=>{const c=$('m_copied');if(c&&id==='m_out'){c.textContent='✓ コピー済み';}});}
+function copyReply(i){copyStr(REPLIES[i]);}
+
+// GT
+function suggestTime(){
+ const pf=$('gt_pf').value, w=$('gt_who').value;
+ const map={
+  general:{ig:'IG：水・木 20:00〜21:00（＋昼12:15）／週末10:30',fb:'FB：水 13:00〜15:00（＋平日9:00）'},
+  food:{ig:'IG：11:00（ランチ前）＋17:30（夕食前）／Reelsは20:00',fb:'FB：11:30＋17:00、店舗情報は金昼'},
+  beauty:{ig:'IG：19:00〜21:00鉄板／週末14:00',fb:'FB：12:00＋20:00、ビフォアフは金夜'},
+  btob:{ig:'IG：平日12:00＋18:00（採用・裏側向き）',fb:'FB：火〜木 9:00〜10:00／14:00〜15:00に集中'},
+  mom:{ig:'IG：10:00＋13:00＋21:00',fb:'FB：10:00＋13:00、長文は昼'},
+  student:{ig:'IG：12:00＋20:00〜22:00（15〜30秒短尺）',fb:'FB：参考程度・IG/TikTok優先'}
+ };
+ const o=$('gt_out');o.style.display='block';
+ const g=map[w]||map.general;
+ o.textContent=(pf==='ig'?g.ig:pf==='fb'?g.fb:g.ig+'\n'+g.fb)+'\n\n👉 ピークの30〜60分前に投稿。投稿後30分はコメント返信＋ストーリーズ誘導を死守。2〜3週間試してインサイトで微調整。';
+}
+
+// Maker
+function makePost(){
+ const pf=$('m_pf').value,goal=$('m_goal').value,who=$('m_who').value||'初心者さん',what=$('m_what').value||'伝えたいこと3点',fmt=$('m_fmt').value,tone=$('m_tone').value,kw=$('m_kw').value||who.split(' ')[0],cta=$('m_cta').value;
+ const hook=`【${who}】${what.split('／')[0].split('、')[0].slice(0,20)}｜結論から言うと…`;
+ const steps=what.replace(/\n/g,' ').split(/[、，,／・]/).filter(s=>s.trim()).slice(0,3);
+ const s123=steps.length?steps.map((s,i)=>`STEP${i+1}：${s.trim()}`).join('\n'):'STEP1：結論を実演\nSTEP2：つまずきポイントと対処\nSTEP3：応用・時短ワザ';
+ let body='';
+ if(fmt.includes('Reels')) body=`🎬 Reels台本（30〜60秒想定・${tone}）\n0-3秒フック：「${hook}」＋テロップ大\n4-10秒 共感：「私も前は失敗して…」\n11-45秒 実演：\n${s123}\n46-60秒 締め：「${cta}。フォローで次回はさらに時短ワザ」\n撮影メモ：縦型9:16／字幕ON／3〜5秒でカット／自分の声で解説`;
+ else if(fmt.includes('カルーセル')) body=`📑 カルーセル6枚構成\n1：${hook}（保存メリット明記）\n2：あるある共感\n3-5：\n${s123}\n6：まとめ＋「${cta}」＋次回予告`;
+ else if(fmt.includes('ストーリー')) body=`📱 ストーリーズ3枚\n1：新投稿の切り抜き＋「新投稿🔥」\n2：アンケート「知ってた？／初めて聞いた」\n3：リンク＋「${cta}」`;
+ else if(fmt.includes('Facebook')) body=`📘 FB投稿文\n${hook}\n\n${s123}\n\nみなさんはどうしてますか？コメントで教えてください👇（会話喚起）`;
+ else if(fmt.includes('プロフィール')) body=`👤 プロフィール改善案（検索対応）\n表示名：${who}｜核キーワード1語（例：大阪｜時短レシピ）\n自己紹介3行：①誰の悩みを ②何で解決するか ③実績・更新頻度（毎週○曜更新）\n導線：リンクは1つに集約＋ハイライト「初めての人へ」を設置\nグリッド：代表作3つをピン留め（保存率の高い順）\n※表示名・自己紹介はIG検索の対象。検索語で書くのが要点`;
+ else if(fmt.includes('コメント誘導')||fmt.includes('DM')) body=`💬 コメント誘導→DM台本\n投稿CTA：「コメントで「${(kw.split(',')[0]||'知りたい').trim()}」と送ってね」\n公開返信（証拠用）：「送りました✨ DMを確認してね」＋一言お礼\n自動DM（3通以内）：①お礼→②約束の資料・リンク→③保存＋フォローのお願い\n運用注意：Meta公認の自動化ツール経由で行う。キーワードは1投稿1語、過剰な連投・スパム的運用は制限対象`;
+ else body=`📷 写真投稿プラン\nメイン写真：ビフォアフ or 手元アップ\nサブ：手順2枚`;
+ const cap=`キャプション案（${pf}／目的：${goal}）\n【${kw.split(',')[0].trim()}】${what.slice(0,40)}まとめ✨\n\n${s123}\n\n👉 ${cta}\n💬 質問：あなたはどれから試したい？番号で教えてね\n\n.\n.\n#${kw.split(',')[0].trim().replace(/\s/g,'')} #${(who.split(' ')[0]||'暮らし').replace(/\s/g,'')} #${pf==='Facebook'?'地域名':'保存推奨'}\n\n代替テキスト案：${kw}を解説する${fmt}の画像。${who}向けに${what.slice(0,30)}を紹介。`;
+ $('m_out').textContent=body+'\n\n────────\n'+cap+'\n\n✅ チェック：冒頭3秒OK？／字幕？／CTA1つ？／タグ3〜5？ →「チェック採点」タブで80点確認！';
+ $('m_copied').textContent='';
+}
+function clearMaker(){['m_who','m_what','m_kw'].forEach(id=>$(id).value='');$('m_out').textContent='左を入力して「生成する」を押してください。';}
+function countChars(){
+ const t=($('m_what').value||'');
+ const n=t.length;
+ const j=n<=200?'◎ 30秒Reels向き（目安180字前後）':n<=380?'◎ 60秒Reels向き（目安350字前後）':'⚠ 90秒超の可能性。削るか2本に分割';
+ const el=$('m_count');if(el)el.textContent=`入力：${n}字 → ${j}（30秒台本≈75〜85語・話し言葉・短文で）`;
+}
+function pillarCheck(){
+ const ids=['pil_save','pil_share','pil_trust','pil_proof','pil_offer'];
+ const ideal=[30,25,20,15,10];
+ const names=['保存','シェア','信頼','実績','オファー'];
+ const v=ids.map(id=>parseFloat($(id).value)||0);
+ const sum=v.reduce((a,b)=>a+b,0);
+ let msg;
+ if(sum<=0){msg='5つの数値を入力してください（合計100が目安）。';}
+ else{
+  const diff=v.map((x,i)=>Math.abs(x-ideal[i]));
+  const worst=diff.indexOf(Math.max.apply(null,diff));
+  msg=`合計${sum}（理想は100）。最もズレているのは「${names[worst]}」（現在${v[worst]}→理想${ideal[worst]}）。`+(sum!==100?'合計が100になるよう調整してね。':'バランス良好！この比率で1週間回してみよう。');
+ }
+ $('pil_out').textContent=msg;
+}
+
+// Tags & hooks
+function makeTags(){
+ const c=$('t_core').value.trim()||'時短レシピ', s=$('t_sub').value.trim();
+ const base=c.replace(/\s/g,'');
+ const subs=s?s.split(/\s+/):['暮らし','ワーママ'];
+ const tags=[`#${base}`,`#${base}初心者`,...subs.map(x=>`#${x.replace(/\s/g,'')}${base.slice(-2)}`),`#${base}記録`,`#今日の${base.slice(0,4)}`].slice(0,5);
+ $('t_out').textContent=`おすすめ5個（コピペ用）\n${tags.join(' ')}\n\n内訳：大1＋中2＋ニッチ2。投稿ごとに1〜2個入れ替え。タグより1行目のキーワード「${c}」が重要！`;
+}
+const HOOKS={
+ num:t=>[`${t}を3分で終わらせる方法`,`フォロワー100人でも保存される${t}`,`${t}で失敗しない3つの数字`],
+ ng:t=>[`${t}やってる人、今すぐやめて`,`${t}の常識、実は逆だった`,`99%が間違える${t}`],
+ ques:t=>[`${t}、どっち派？コメントで教えて`,`${t}で一番悩むのはどれ？①②③`,`あなたは${t}できてる？30秒診断`],
+ before:t=>[`1週間${t}したらこうなった`,`${t}ビフォアフ見せます`,`半年前の私に教えたい${t}`],
+ secret:t=>[`プロだけが知る${t}の裏ワザ`,`誰も教えてくれない${t}の秘密`,`実は${t}はこれだけでOK`]
+};
+function makeHook(){
+ const t=$('h_theme').value.trim()||'鶏むねを柔らかくする方法', k=$('h_type').value;
+ const base=HOOKS[k]||HOOKS.num;
+ const list=base(t).concat(HOOKS.num(t).slice(0,2),HOOKS.ng(t).slice(0,2),HOOKS.ques(t).slice(0,2),HOOKS.secret(t).slice(0,1)).slice(0,10);
+ $('h_out').textContent='フック10連（0-3秒テロップ用）\n'+list.map((s,i)=>`${i+1}. ${s}`).join('\n')+'\n\n👉 1本撮って伸びた型だけ残す。Trial Reelsでテストが効率的。';
+}
+const REPLIES=['ありがとうございます😊 保存して試してみてくださいね！','コメント嬉しいです！どれから試しますか？👇','DMありがとうございます✨ 詳細送りますね！','シェア嬉しいです🙏 次回は〇〇を紹介します！','質問ありがとうございます！〇〇の場合は△△がおすすめです😊'];
+$('tpl_replies').innerHTML=REPLIES.map((r,i)=>`<span class="tag" onclick="copyReply(${i})">📋 ${r}</span>`).join('');
+
+// Plan
+const DAYS=['月','火','水','木','金','土','日'];
+function loadPlan(){try{return JSON.parse(localStorage.getItem('sns_plan')||'{}')}catch(e){return{}}}
+function savePlan(){const d={};DAYS.forEach((_,i)=>{d['d'+i]=$('plan_'+i).value});d.ideas=$('ideas').value;localStorage.setItem('sns_plan',JSON.stringify(d));$('plan_msg').textContent='✓ 保存しました';setTimeout(()=>$('plan_msg').textContent='',1500);}
+function renderCal(){
+ const saved=loadPlan();const cal=$('cal');cal.innerHTML='';
+ DAYS.forEach((d,i)=>{
+  const div=document.createElement('div');div.className='day';
+  div.innerHTML=`<h4>${d}曜</h4><input id="plan_${i}" placeholder="例：Reels 20:00 投稿">`;
+  cal.appendChild(div);
+ });
+ DAYS.forEach((_,i)=>{$('plan_'+i).value=saved['d'+i]||'';});
+ $('ideas').value=saved.ideas||'';
+ document.querySelectorAll('#cal input, #ideas').forEach(el=>el.oninput=savePlan);
+}
+function fillTemplate(){
+ const t=['Reels 20:00「フック型」＋初動30分','ストーリーズ＋過去投稿紹介','Reels 12:15＋カルーセル予告','カルーセル 20:00（保存狙い）','Reels 20:00＋ライブ告知','休み or ストーリーズのみ（交流）','振り返り・撮影まとめ撮り'];
+ DAYS.forEach((_,i)=>$('plan_'+i).value=t[i]);savePlan();toast('ひな形をセットしました');
+}
+function clearPlan(){localStorage.removeItem('sns_plan');renderCal();}
+function savePlanFromMaker(){const txt=$('m_out').innerText.slice(0,60);const cur=$('plan_0').value;$('plan_0').value=(cur?cur+' / ':'')+txt+'…';savePlan();toast('月曜メモに追加しました');show('plan');}
+renderCal();
+
+// Checks
+const CHECKS=[
+ ['冒頭3秒で結論・ベネフィットが分かる',15],['縦型9:16・字幕あり・音なしでも理解できる',12],
+ ['30〜90秒以内（長尺は理由あり）',8],['自分の声・顔・体験が入っている（転載でない）',12],
+ ['キャプション1〜2文目に検索キーワード入り',10],['ハッシュタグ3〜5個に厳選',7],
+ ['代替テキストを入力した',5],['CTAが1つに絞られている（保存/シェア/コメント）',8],
+ ['透かし・画質荒れ・冒頭自己紹介なし',8],['ゴールデンタイム予約＋初動30分の予定あり',10],
+ ['宣伝100%でない（教育・共感・実演あり）',5]
+];
+function renderChecks(){
+ const wrap=$('checks');wrap.innerHTML='';
+ CHECKS.forEach((c,i)=>{const d=document.createElement('label');d.className='check';d.innerHTML=`<input type="checkbox" id="ck_${i}" onchange="calcScore()"><span><b>${c[0]}</b><br><span class="small">＋${c[1]}点</span></span>`;wrap.appendChild(d);});
+}
+function calcScore(){
+ let s=0;CHECKS.forEach((c,i)=>{if($('ck_'+i).checked)s+=c[1];});
+ $('score_num').textContent=s;$('score_bar').style.width=s+'%';
+ $('score_msg').textContent=s>=80?'🎉 GO！投稿OK。初動30分を死守して。':s>=60?'⚠️ あと一歩。フック・字幕・CTAを見直して。':'🔰 まだ伸びしろ大。投稿メーカーで作り直しが近道。';
+ $('score_msg').style.color=s>=80?'var(--ok)':s>=60?'#b45309':'var(--ng)';
+}
+function resetChecks(){CHECKS.forEach((_,i)=>$('ck_'+i).checked=false);calcScore();}
+renderChecks();
+
+// Diag
+const DQS=['週3本以上投稿できている','冒頭3秒を毎回作り込んでいる','字幕・テロップを入れている','保存・シェアされる実用情報を入れている','コメント・DMに24h以内に返信している','インサイトを週1見ている','転載・透かし動画を使っていない','ジャンルが1つに絞れている','Trial Reelsや連載でテストしている','保存・シェア・信頼の柱を意識配分している'];
+function renderDiag(){$('diag_q').innerHTML=DQS.map((q,i)=>`<label class="check"><input type="checkbox" id="dq_${i}"><span>${i+1}. ${q}</span></label>`).join('');}
+renderDiag();
+function diagScore(){
+ let s=0;DQS.forEach((_,i)=>{if($('dq_'+i).checked)s++;});
+ const n=DQS.length, r=s/n;
+ const cats=[['発信の継続',[0,3,8,9],'週3本＋実用＋テスト＋柱配分が弱い→週間計画と柱チェッカーに戻る'],['冒頭の作り',[1,2],'フック・字幕が弱い→IGタブ「維持率の科学」を実践'],['交流の速さ',[4],'返信24h・初速60分を徹底→初速チェックリストを使う'],['軸と検証',[5,6,7],'インサイト週1・転載排除・ジャンル絞り→30分監査フローで立て直し']];
+ const scored=cats.map(c=>({name:c[0],got:c[1].filter(i=>$('dq_'+i).checked).length,all:c[1].length,tip:c[2]}));
+ scored.sort((a,b)=>(a.got/a.all)-(b.got/b.all));
+ const weak=scored[0];
+ const o=$('diag_out');o.style.display='block';
+ const msg=r>=0.8?'🏆 健康優良型。このまま勝ち型を量産。次はライブ・コラボで加速。':r>=0.6?'🌱 成長途中型。弱い柱を1つ直せば一段上がります。':r>=0.35?'🧭 基礎固め型。週3Reels＋毎日ストーリーズ＋ジャンル絞りに集中。':'🆘 仕切り直し型。まず「はじめに」タブの5ステップから1つずつ。転載・放置は即やめる。';
+ o.textContent=`診断：${s} / ${n}点\n${msg}\n\n最弱の柱：「${weak.name}」（${weak.got}/${weak.all}）→ ${weak.tip}\n\n処方箋：①伸びた投稿の型を「成長記録」にメモ ②ダメ型は1要素だけ変えて再投稿 ③チェック採点80点未満は出さない`;
+}
+
+// Records + chart
+function getRecs(){try{return JSON.parse(localStorage.getItem('sns_recs')||'[]')}catch(e){return[]}}
+function addRecord(){
+ const d=$('r_date').value||new Date().toISOString().slice(0,10);
+ const r={d,f:+$('r_fol').value||0,reach:+$('r_reach').value||0,save:+$('r_save').value||0,p:+$('r_post').value||0,m:$('r_memo').value||''};
+ const a=getRecs();a.push(r);a.sort((x,y)=>x.d.localeCompare(y.d));localStorage.setItem('sns_recs',JSON.stringify(a));
+ $('r_date').value='';['r_fol','r_reach','r_save','r_post','r_memo'].forEach(id=>$(id).value='');
+ drawChart();toast('記録しました');
+}
+function clearRecords(){localStorage.removeItem('sns_recs');drawChart();}
+function drawChart(){
+ const a=getRecs();
+ $('r_list').innerHTML=a.length?a.map(r=>`📌 ${r.d}｜フォロワー${r.f}｜リーチ${r.reach}｜保存${r.save}｜週${r.p}本｜${r.m}`).join('<br>'):'まだ記録がありません。週1入力がおすすめ。';
+ const c=$('chart'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);
+ if(!a.length){ctx.fillStyle='#64748b';ctx.font='16px sans-serif';ctx.fillText('記録すると推移グラフが表示されます',20,110);return;}
+ const max=Math.max(...a.map(r=>r.f),...a.map(r=>r.reach),1);
+ const line=(key,col)=>{ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();a.forEach((r,i)=>{const x=30+i*(c.width-60)/Math.max(a.length-1,1),y=c.height-20-(r[key]/max)*(c.height-50);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();};
+ line('f','#d62976');line('reach','#1877F2');
+ ctx.fillStyle='#111';ctx.font='13px sans-serif';ctx.fillText('● フォロワー(ピンク) ● リーチ(青)',20,20);
+}
+drawChart();
+$('r_date').value=new Date().toISOString().slice(0,10);
+
+// NG
+const NGS=['30個ハッシュタグ・毎回同じタグ連投','他人の動画転載・TikTok透かし付き','冒頭5秒の長い自己紹介・前置き','外部リンク連発（FBで特に減点）','宣伝だけ・値引きだけの投稿','コメント・DM放置（24h以上）','ジャンル雑多（今日ダイエット明日投資）','低画質・横動画・音なしで意味不明','初動30分にスマホを見ない','伸びない型を検証せず量産'];
+$('ng_list').innerHTML=NGS.map(n=>`<div class="ng">❌ ${n}</div>`).join('');
+</script>
+</body>
+</html>
